@@ -1,0 +1,342 @@
+{
+  "HC detection: F3 map F1": {
+    "representation": {
+      "n_blocks": 25,
+      "k": 5,
+      "avg_ranks": {
+        "ae": 2.36,
+        "attributes": 2.92,
+        "cae": 1.56,
+        "pca": 3.88,
+        "vae": 4.28
+      },
+      "statistic": 49.024,
+      "p_value": 5.771891595565572e-10,
+      "cd": 1.2199986885238854
+    },
+    "algorithm": {
+      "n_blocks": 25,
+      "k": 5,
+      "avg_ranks": {
+        "agglomerative": 2.24,
+        "fcm": 5.0,
+        "gmm": 2.48,
+        "kmeans": 2.44,
+        "som": 2.84
+      },
+      "statistic": 51.872000000000014,
+      "p_value": 1.467139536876255e-10,
+      "cd": 1.2199986885238854
+    },
+    "latent_vs_attributes": {
+      "ae": {
+        "n": 25,
+        "median_diff": 0.06022971075540584,
+        "p_value": 0.18172985315322876,
+        "wins": 18,
+        "losses": 7
+      },
+      "cae": {
+        "n": 25,
+        "median_diff": 0.04615782922579037,
+        "p_value": 0.09573346376419067,
+        "wins": 19,
+        "losses": 6
+      },
+      "pca": {
+        "n": 25,
+        "median_diff": -0.20166879723187786,
+        "p_value": 0.0010271072387695312,
+        "wins": 8,
+        "losses": 17
+      },
+      "vae": {
+        "n": 25,
+        "median_diff": -0.232934526310013,
+        "p_value": 6.556510925292969e-06,
+        "wins": 3,
+        "losses": 22
+      }
+    },
+    "best_cell": {
+      "best": [
+        "cae",
+        "agglomerative"
+      ],
+      "best_mean": 0.8831772416266535,
+      "best_main": [
+        "ae",
+        "kmeans"
+      ],
+      "best_main_method": "ae_kmeans",
+      "best_main_mean": 0.81862430396129,
+      "n": 5,
+      "mean_diff": 0.06455293766536348,
+      "wins": 3,
+      "p_value": 0.3125,
+      "n_cells": 25
+    },
+    "dataset": "f3",
+    "metric": "f1"
+  },
+  "HC detection: Volve oracle F1": {
+    "representation": {
+      "n_blocks": 25,
+      "k": 5,
+      "avg_ranks": {
+        "ae": 3.4,
+        "attributes": 3.12,
+        "cae": 2.64,
+        "pca": 2.8,
+        "vae": 3.04
+      },
+      "statistic": 3.4560000000000173,
+      "p_value": 0.48460010204752557,
+      "cd": 1.2199986885238854
+    },
+    "algorithm": {
+      "n_blocks": 25,
+      "k": 5,
+      "avg_ranks": {
+        "agglomerative": 3.12,
+        "fcm": 2.56,
+        "gmm": 2.6,
+        "kmeans": 3.36,
+        "som": 3.36
+      },
+      "statistic": 6.271999999999991,
+      "p_value": 0.1797351567836713,
+      "cd": 1.2199986885238854
+    },
+    "latent_vs_attributes": {
+      "ae": {
+        "n": 25,
+        "median_diff": -0.0019087266984654239,
+        "p_value": 0.325391948223114,
+        "wins": 11,
+        "losses": 14
+      },
+      "cae": {
+        "n": 25,
+        "median_diff": 0.0075363394569183395,
+        "p_value": 0.39571136236190796,
+        "wins": 15,
+        "losses": 10
+      },
+      "pca": {
+        "n": 25,
+        "median_diff": 0.018339503137923985,
+        "p_value": 0.7711594104766846,
+        "wins": 15,
+        "losses": 10
+      },
+      "vae": {
+        "n": 25,
+        "median_diff": -0.001411188664825258,
+        "p_value": 0.9158032536506653,
+        "wins": 12,
+        "losses": 13
+      }
+    },
+    "best_cell": {
+      "best": [
+        "attributes",
+        "fcm"
+      ],
+      "best_mean": 0.5478526007008141,
+      "best_main": [
+        "attributes",
+        "fcm"
+      ],
+      "best_main_method": "fcm",
+      "best_main_mean": 0.5478526007008141,
+      "n": 5,
+      "mean_diff": 0.0,
+      "wins": 0,
+      "p_value": NaN,
+      "n_cells": 25
+    },
+    "dataset": "volve",
+    "metric": "oracle_f1"
+  },
+  "HC detection, pooled (F3 F1, Volve oracle F1)": {
+    "representation": {
+      "n_blocks": 50,
+      "k": 5,
+      "avg_ranks": {
+        "ae": 2.88,
+        "attributes": 3.02,
+        "cae": 2.1,
+        "pca": 3.34,
+        "vae": 3.66
+      },
+      "statistic": 27.519999999999982,
+      "p_value": 1.5602503421793205e-05,
+      "cd": 0.8626693456939339
+    },
+    "algorithm": {
+      "n_blocks": 50,
+      "k": 5,
+      "avg_ranks": {
+        "agglomerative": 2.68,
+        "fcm": 3.78,
+        "gmm": 2.54,
+        "kmeans": 2.9,
+        "som": 3.1
+      },
+      "statistic": 18.84800000000007,
+      "p_value": 0.0008418664555358895,
+      "cd": 0.8626693456939339
+    },
+    "latent_vs_attributes": {
+      "ae": {
+        "n": 50,
+        "median_diff": 0.003462864065613247,
+        "p_value": 0.3044806608698192,
+        "wins": 29,
+        "losses": 21
+      },
+      "cae": {
+        "n": 50,
+        "median_diff": 0.024884357663150947,
+        "p_value": 0.029727315082014982,
+        "wins": 34,
+        "losses": 16
+      },
+      "pca": {
+        "n": 50,
+        "median_diff": -0.015817993987959023,
+        "p_value": 0.013686934524772099,
+        "wins": 23,
+        "losses": 27
+      },
+      "vae": {
+        "n": 50,
+        "median_diff": -0.031987127067704374,
+        "p_value": 0.0001302957841744501,
+        "wins": 15,
+        "losses": 35
+      }
+    }
+  },
+  "Silhouette (attribute space)": {
+    "representation": {
+      "n_blocks": 75,
+      "k": 5,
+      "avg_ranks": {
+        "ae": 3.08,
+        "attributes": 1.36,
+        "cae": 2.8266666666666667,
+        "pca": 3.7466666666666666,
+        "vae": 3.986666666666667
+      },
+      "statistic": 127.71199999999999,
+      "p_value": 1.2012730212497575e-26,
+      "cd": 0.7043665712302555
+    },
+    "algorithm": {
+      "n_blocks": 75,
+      "k": 5,
+      "avg_ranks": {
+        "agglomerative": 3.5733333333333333,
+        "fcm": 3.933333333333333,
+        "gmm": 2.48,
+        "kmeans": 1.56,
+        "som": 3.453333333333333
+      },
+      "statistic": 112.48000000000002,
+      "p_value": 2.1526725001500557e-23,
+      "cd": 0.7043665712302555
+    },
+    "latent_vs_attributes": {
+      "ae": {
+        "n": 75,
+        "median_diff": -0.1071491221655549,
+        "p_value": 3.187021311499745e-11,
+        "wins": 8,
+        "losses": 67
+      },
+      "cae": {
+        "n": 75,
+        "median_diff": -0.1031294188109285,
+        "p_value": 2.054581233546606e-09,
+        "wins": 8,
+        "losses": 67
+      },
+      "pca": {
+        "n": 75,
+        "median_diff": -0.118888168594616,
+        "p_value": 1.6355852196091068e-09,
+        "wins": 7,
+        "losses": 68
+      },
+      "vae": {
+        "n": 75,
+        "median_diff": -0.12114582075653531,
+        "p_value": 1.3280049865347806e-13,
+        "wins": 4,
+        "losses": 71
+      }
+    }
+  },
+  "Stability (ARI across seeds)": {
+    "representation": {
+      "n_blocks": 15,
+      "k": 5,
+      "avg_ranks": {
+        "ae": 4.066666666666666,
+        "attributes": 1.6666666666666667,
+        "cae": 3.2,
+        "pca": 1.8,
+        "vae": 4.266666666666667
+      },
+      "statistic": 36.0,
+      "p_value": 2.893696151495398e-07,
+      "cd": 1.5750115343492992
+    },
+    "algorithm": {
+      "n_blocks": 15,
+      "k": 5,
+      "avg_ranks": {
+        "agglomerative": 4.466666666666667,
+        "fcm": 3.0,
+        "gmm": 2.066666666666667,
+        "kmeans": 1.6,
+        "som": 3.8666666666666667
+      },
+      "statistic": 34.400000000000034,
+      "p_value": 6.168879673678289e-07,
+      "cd": 1.5750115343492992
+    },
+    "latent_vs_attributes": {
+      "ae": {
+        "n": 15,
+        "median_diff": -0.47058734053459106,
+        "p_value": 0.00018310546875,
+        "wins": 1,
+        "losses": 14
+      },
+      "cae": {
+        "n": 15,
+        "median_diff": -0.33923943388390343,
+        "p_value": 0.00201416015625,
+        "wins": 2,
+        "losses": 13
+      },
+      "pca": {
+        "n": 15,
+        "median_diff": -0.0012547726626160882,
+        "p_value": 0.7197265625,
+        "wins": 7,
+        "losses": 8
+      },
+      "vae": {
+        "n": 15,
+        "median_diff": -0.40578626925812633,
+        "p_value": 6.103515625e-05,
+        "wins": 0,
+        "losses": 15
+      }
+    }
+  }
+}

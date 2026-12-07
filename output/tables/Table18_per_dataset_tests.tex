@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Primary analysis per dataset: Friedman test of the detection score over the methods, with the seeds as blocks.}
+\label{tab:Table18_per_dataset_tests}
+\small
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Dataset} & \textbf{Metric} & \textbf{Blocks (seeds)} & \textbf{Methods} & \textbf{Friedman $\chi^2$} & \textbf{p-value} & \textbf{Kendall's W} & \textbf{Nemenyi CD} & \textbf{Best average ranks} \\
+\midrule
+F3 & F3 map F1 & 5 & 10 & 25.49 & 0.00247 & 0.57 & 6.06 & AE+K-Means 3.0; K-Means 3.2; CAE+K-Means 3.6 \\
+\midrule
+Volve & Volve oracle F1 & 5 & 10 & 28.77 & 0.000709 & 0.64 & 6.06 & CAE+K-Means 1.8; FCM 2.0; VAE+GMM 4.0 \\
+\midrule
+Penobscot (appendix) & Penobscot well contrast & 5 & 10 & 28.97 & 0.000657 & 0.64 & 6.06 & Ward-HC 1.8; SOM 2.6; FCM 3.2 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize{Seeds of one survey are repeated runs, so the tests describe run-to-run variation on that survey, not generalisation to other surveys. Kendall's W = $\chi^2$ / (n (k -- 1)) is the effect size of the Friedman test. Left out: DBSCAN (degenerate partitions).}
+\end{table}

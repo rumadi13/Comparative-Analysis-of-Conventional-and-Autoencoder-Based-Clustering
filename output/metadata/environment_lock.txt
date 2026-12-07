@@ -1,0 +1,16 @@
+# generated 2026-12-07 07:16 by hcclust manifest
+# python 3.11.9 (cpython), Windows-10-10.0.26300-SP0
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.0.3
+scikit-learn==1.6.1
+torch==2.12.0
+matplotlib==3.10.9
+PyYAML==6.0.3
+joblib==1.5.3
+tqdm==4.67.3
+dlisio==1.0.5
+openpyxl==3.1.5
+tabulate==0.10.0
+segyio==1.9.14
+pytest==9.0.3

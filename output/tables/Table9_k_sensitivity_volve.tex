@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\caption{Volve: oracle HC F1 as a function of k (seed 0).}
+\label{tab:Table9_k_sensitivity_volve}
+\small
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Method} & \textbf{k=3} & \textbf{k=4} & \textbf{k=5} & \textbf{k=6} & \textbf{k=7} & \textbf{k=8} & \textbf{k=10} & \textbf{Best k} \\
+\midrule
+AE+K-Means & 0.537 & 0.517 & 0.541 & 0.560 & 0.552 & 0.560 & 0.472 & 8 \\
+Ward-HC & 0.565 & 0.559 & 0.480 & 0.482 & 0.482 & 0.481 & 0.478 & 3 \\
+CAE+K-Means & 0.535 & 0.543 & 0.550 & 0.563 & 0.528 & 0.563 & 0.562 & 8 \\
+DBSCAN & 0.500 & 0.500 & 0.500 & 0.500 & 0.500 & 0.500 & 0.501 & 10 \\
+FCM & 0.543 & 0.537 & 0.562 & 0.548 & 0.524 & 0.506 & 0.521 & 5 \\
+GMM & 0.552 & 0.504 & 0.503 & 0.518 & 0.489 & 0.463 & 0.414 & 3 \\
+K-Means & 0.543 & 0.569 & 0.488 & 0.479 & 0.472 & 0.442 & 0.418 & 4 \\
+PCA+K-Means & 0.534 & 0.527 & 0.498 & 0.503 & 0.495 & 0.454 & 0.432 & 3 \\
+SOM & 0.576 & 0.576 & 0.576 & 0.532 & 0.532 & 0.532 & 0.484 & 3 \\
+VAE+GMM & 0.518 & 0.513 & 0.547 & 0.490 & 0.513 & 0.507 & 0.536 & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}

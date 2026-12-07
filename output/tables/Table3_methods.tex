@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\caption{Clustering methods and hyper-parameters (k = 6 for all methods; seeds = [0, 1, 2, 3, 4]).}
+\label{tab:Table3_methods}
+\small
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Family} & \textbf{Method} & \textbf{Input} & \textbf{Hyper-parameters} & \textbf{Learned parameters (median)} & \textbf{Stored samples (k-NN extension)} \\
+\midrule
+Conventional & K-Means & attribute vector & n\_init=10 & 66 & -- \\
+Conventional & GMM & attribute vector & covariance\_type=full, n\_init=3, max\_fit=60000 & 798 & -- \\
+Conventional & FCM & attribute vector & m=2.0, max\_iter=200, tol=1e-05, max\_fit=30000 & 66 & -- \\
+Conventional & SOM & attribute vector & grid=[10, 10], epochs=25, sigma0=5.0, sigma\_end=0.7, max\_fit=60000 & 1,100 & -- \\
+Conventional & Ward-HC & attribute vector & linkage=ward, max\_fit=8000, knn=15 & -- (partition of the subsample) & 8,000 $\times$ 11 = 88,000 \\
+Conventional & DBSCAN & attribute vector & max\_fit=10000, graph\_neighbors=150, n\_eps=30, eps\_quantiles=[0.02, 0.995], knn=15 & -- (partition of the subsample) & 10,000 $\times$ 11 = 110,000 \\
+Conventional & PCA+K-Means & waveform window & n\_components=8, n\_init=10 & 648 & -- \\
+\midrule
+Autoencoder & AE+K-Means & waveform window & latent\_dim=8, hidden=[128, 64], epochs=300, batch\_size=512, lr=0.001, min\_rel\_delta=0.001 & 37,075 & -- \\
+Autoencoder & CAE+K-Means & waveform window & latent\_dim=8, channels=[32, 64], epochs=300, batch\_size=512, lr=0.001, min\_rel\_delta=0.001 & 31,307 & -- \\
+Autoencoder & VAE+GMM & waveform window & latent\_dim=8, hidden=[128, 64], beta=0.5, kl\_warmup\_epochs=10, epochs=300, batch\_size=512, lr=0.001, min\_rel\_delta=0.001 & 37,595 & -- \\
+Autoencoder & IDEC & waveform window & init\_from=cae\_kmeans, latent\_dim=8, channels=[32, 64], epochs=300, batch\_size=512, lr=0.001, min\_rel\_delta=0.001, alpha=1.0, gamma=0.1, lr\_dec=0.0005, max\_epochs\_dec=200, tol=0.001, n\_init=20 & 31,307 & -- \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize{Learned parameters: weights, centroids, covariances or prototypes of the fitted model. Ward-HC and DBSCAN cluster a subsample and label the other voxels by a k-NN vote over it; the stored subsample (voxels $\times$ attributes) is listed separately because it is data kept for prediction, not learned parameters. IDEC = DEC clustering loss plus reconstruction loss (Guo et al., 2017); its convolutional form is the DCEC used for seismic facies by Duan et al. (2019).}
+\end{table}

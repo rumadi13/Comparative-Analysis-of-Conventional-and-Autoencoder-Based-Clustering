@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Representation $\times$ clustering-algorithm ablation: F3 map F1 (label-free DHI rule) (mean $\pm$ s.d.; over seeds).}
+\label{tab:Table11a_ablation_F3_f1}
+\small
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Representation} & \textbf{K-Means} & \textbf{GMM} & \textbf{FCM} & \textbf{Ward-HC} & \textbf{SOM} \\
+\midrule
+Attributes (11-D) & 0.813 $\pm$ 0.015* & 0.697 $\pm$ 0.032* & 0.323 $\pm$ 0.000* & 0.683 $\pm$ 0.220* & 0.663 $\pm$ 0.154* \\
+PCA scores (8-D) & 0.459 $\pm$ 0.007* & 0.487 $\pm$ 0.024 & 0.332 $\pm$ 0.000 & 0.620 $\pm$ 0.063 & 0.533 $\pm$ 0.027 \\
+AE latent (8-D) & 0.819 $\pm$ 0.099* & 0.790 $\pm$ 0.067 & 0.301 $\pm$ 0.188 & 0.723 $\pm$ 0.169 & 0.700 $\pm$ 0.189 \\
+CAE latent (8-D) & 0.761 $\pm$ 0.223* & 0.851 $\pm$ 0.027 & 0.349 $\pm$ 0.001 & \textbf{0.883 $\pm$ 0.022} & 0.605 $\pm$ 0.083 \\
+VAE latent (8-D) & 0.494 $\pm$ 0.031 & 0.691 $\pm$ 0.073* & 0.168 $\pm$ 0.158 & 0.451 $\pm$ 0.079 & 0.419 $\pm$ 0.055 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize{Cells marked * are identical to a method of the main comparison. Latent representations are those of the trained PCA+K-Means, AE+K-Means, CAE+K-Means and VAE+GMM models of the same seed (no retraining); only the clustering step changes. Best cell in bold.}
+\end{table}

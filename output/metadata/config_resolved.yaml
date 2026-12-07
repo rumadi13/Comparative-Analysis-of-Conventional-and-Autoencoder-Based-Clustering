@@ -1,0 +1,550 @@
+project:
+  title: Comparative Analysis of Conventional and Autoencoder-Based Clustering for
+    Unsupervised Hydrocarbon Identification from Seismic Data
+  data_root: <data_root>
+  output_dir: output
+  cache_dir: cache
+  seeds:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  sampling_seed: 12345
+  n_clusters: 6
+  n_threads: 12
+  progress: false
+  config_path: configs/default.yaml
+datasets:
+  f3:
+    enabled: true
+    label: F3 (Dutch North Sea)
+    format: segy
+    path: F3_Demo_2023/Rawdata/Seismic_data.sgy
+    survey: F3_Demo_2023/.survey
+    roi:
+      il:
+      - 100
+      - 350
+      xl:
+      - 850
+      - 1250
+      t:
+      - 0.36
+      - 0.84
+    pad_t: 0.1
+    reference:
+      type: polygon_window
+      name: Shallow gas bright spot (interpreted outline)
+      polygon: F3_Demo_2023/Locations/Shallow_Bright_Spot.pck
+      half_window_s: 0.024
+      min_voxels: 2
+      map_step: 2
+    horizons:
+      FS8: F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-FS8.txt
+      Truncation: F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-Truncation.txt
+      Shallow: F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-Shallow.txt
+    display:
+      inlines:
+      - 200
+      crosslines:
+      - 1040
+      time_slices:
+      - 0.54
+  penobscot:
+    enabled: true
+    label: Penobscot (Scotian Shelf)
+    format: cbvs
+    path: Penobscot/Seismics/1-PSTM_stack_agc.cbvs
+    survey: Penobscot/.survey
+    roi:
+      il:
+      - 1120
+      - 1380
+      xl:
+      - 1000
+      - 1260
+      t:
+      - 1.8
+      - 2.8
+    pad_t: 0.1
+    reference:
+      type: wells
+      wells:
+      - name: L-30
+        x: 734338.857
+        y: 4893837.87
+        expected: hc_shows
+        note: 1976, oil and gas shows
+      - name: B-41
+        x: 731133.461
+        y: 4894307.877
+        expected: dry
+        note: 1977, dry hole
+    display:
+      inlines:
+      - 1177
+      crosslines:
+      - 1153
+      time_slices:
+      - 2.3
+      well_radius: 1
+  volve:
+    enabled: true
+    label: Volve (Central North Sea)
+    builder: volve
+    mode: segy
+    root: volve dataset
+    segy:
+      paths:
+      - Seismic/ST0202R08_PZ_PSDM_NEAR_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy
+      - Seismic/ST0202R08_PZ_PSDM_MID_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy
+      - Seismic/ST0202R08_PZ_PSDM_FAR_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy
+      combine: mean
+      il_byte: 189
+      xl_byte: 193
+      crs: ED50 / UTM zone 31N
+      roi:
+        il:
+        - 10010
+        - 10260
+        xl:
+        - 2110
+        - 2350
+        t:
+        - 2.4
+        - 2.9
+      pad_t: 0.1
+    wells:
+      cpi_zip: Well logs/05.PETROPHYSICAL INTERPRETATION.zip
+      cpi_pattern: (WLC_PETRO_COMPUTED_OUTPUT_1\.(LAS|DLIS)|_CPI\.las)$
+      trajectory: surveys
+      surveys_zip: Well_technical_data/WellWellbore.zip
+      picks:
+      - metadata/Volve_well_picks.csv
+      - Volve_well_picks.csv
+      - ../../Volve/metadata/Volve_well_picks.csv
+      max_extrapolation_md: 150
+      min_samples: 10
+      cutoffs:
+        vsh_cut: 0.5
+        phi_cut: 0.08
+        sw_cut: 0.6
+    horizons_zip: Horizon/Horizons_TWT.zip
+    horizons:
+      BCU: Horizons_TWT/Other_Horizons/BCU+ST0202R08_PS_PSDM_FULL_PP+STAT+TIME.dat
+      Top Hugin: Horizons_TWT/Official_Horizons/Hugin_Fm_Top+ST10010ZC11_Near_190314+STAT+TIME.dat
+      Base Hugin: Horizons_TWT/Official_Horizons/Hugin_Fm_Base+ST10010ZC11_Near_190314+STAT+TIME.dat
+    display:
+      inlines:
+      - 10150
+      crosslines:
+      - 2270
+      time_slices:
+      - 2.58
+      horizon_map:
+        name: Top Hugin
+        offset_s: 0.008
+      well_section_radius: 5
+    synthetic:
+      las_glob: ../Volve/well_logs/LAS/*.LAS
+      picks: ../Volve/metadata/Volve_well_picks.csv
+      dt: 0.004
+      wavelet:
+        type: ricker
+        f_peak: 25.0
+        length_s: 0.128
+      snr_db: 10
+      n_realizations: 20
+      pad_s: 0.15
+      petrophysics:
+        rho_ma: 2.65
+        rho_fl: 1.0
+        rw: 0.07
+        a: 1.0
+        m: 2.0
+        n: 2.0
+        vsh_cut: 0.5
+        phi_cut: 0.08
+        sw_cut: 0.6
+        reservoir_top_picks:
+        - Hugin Fm. VOLVE Top
+        - Hugin Fm. Top
+        - Heather Fm. Sand VOLVE Top
+        reservoir_base_picks:
+        - Smith Bank Fm. Top
+attributes:
+  list:
+  - amplitude
+  - envelope
+  - cos_phase
+  - inst_freq
+  - inst_bandwidth
+  - rms_amplitude
+  - sweetness
+  - rel_ai
+  - spec_low
+  - spec_high
+  - spec_ratio
+  smooth_s: 0.02
+  rms_window_s: 0.028
+  rel_ai_lowcut_s: 0.2
+  spec_low_hz: 12.0
+  spec_high_hz: 40.0
+  spec_sigma_frac: 0.25
+  sweetness_fmin_hz: 5.0
+  log_transform:
+  - envelope
+  - rms_amplitude
+  - sweetness
+  - spec_low
+  - spec_high
+  - inst_bandwidth
+features:
+  n_train: 60000
+  n_eval: 20000
+  window:
+    channels:
+    - amplitude
+    - envelope
+    - inst_freq
+    half_window_s: 0.048
+methods:
+  kmeans:
+    family: conventional
+    input: point
+    n_init: 10
+  gmm:
+    family: conventional
+    input: point
+    covariance_type: full
+    n_init: 3
+    max_fit: 60000
+  fcm:
+    family: conventional
+    input: point
+    m: 2.0
+    max_iter: 200
+    tol: 1.0e-05
+    max_fit: 30000
+  som:
+    family: conventional
+    input: point
+    grid:
+    - 10
+    - 10
+    epochs: 25
+    sigma0: 5.0
+    sigma_end: 0.7
+    max_fit: 60000
+  agglomerative:
+    family: conventional
+    input: point
+    linkage: ward
+    max_fit: 8000
+    knn: 15
+  dbscan:
+    family: conventional
+    input: point
+    max_fit: 10000
+    graph_neighbors: 150
+    n_eps: 30
+    eps_quantiles:
+    - 0.02
+    - 0.995
+    knn: 15
+  pca_kmeans:
+    family: conventional
+    input: window
+    n_components: 8
+    n_init: 10
+  ae_kmeans:
+    family: autoencoder
+    input: window
+    latent_dim: 8
+    hidden:
+    - 128
+    - 64
+    epochs: 300
+    batch_size: 512
+    lr: 0.001
+    weight_decay: 1.0e-05
+    patience: 10
+    min_rel_delta: 0.001
+    val_frac: 0.1
+  cae_kmeans:
+    family: autoencoder
+    input: window
+    latent_dim: 8
+    channels:
+    - 32
+    - 64
+    epochs: 300
+    batch_size: 512
+    lr: 0.001
+    weight_decay: 1.0e-05
+    patience: 10
+    min_rel_delta: 0.001
+    val_frac: 0.1
+  vae_gmm:
+    family: autoencoder
+    input: window
+    latent_dim: 8
+    hidden:
+    - 128
+    - 64
+    beta: 0.5
+    kl_warmup_epochs: 10
+    epochs: 300
+    batch_size: 512
+    lr: 0.001
+    weight_decay: 1.0e-05
+    patience: 10
+    min_rel_delta: 0.001
+    val_frac: 0.1
+  dec:
+    family: autoencoder
+    input: window
+    init_from: cae_kmeans
+    latent_dim: 8
+    channels:
+    - 32
+    - 64
+    epochs: 300
+    batch_size: 512
+    lr: 0.001
+    weight_decay: 1.0e-05
+    patience: 10
+    min_rel_delta: 0.001
+    val_frac: 0.1
+    alpha: 1.0
+    gamma: 0.1
+    lr_dec: 0.0005
+    max_epochs_dec: 200
+    tol: 0.001
+    n_init: 20
+evaluation:
+  hc_rule:
+    attributes:
+    - envelope
+    - sweetness
+    weights:
+    - 1.0
+    - 1.0
+  silhouette_sample: 10000
+  ranking_exclude:
+  - dbscan
+statistics:
+  confidence: 0.95
+  equivalence_margin: 0.05
+  pairs:
+  - - ae_kmeans
+    - kmeans
+  - - cae_kmeans
+    - kmeans
+  - - ae_kmeans
+    - pca_kmeans
+  - - vae_gmm
+    - gmm
+  - - dec
+    - cae_kmeans
+reporting:
+  appendix_datasets:
+  - penobscot
+k_analysis:
+  enabled: true
+  k_values:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 10
+  methods:
+  - kmeans
+  - gmm
+  - fcm
+  - som
+  - agglomerative
+  - dbscan
+  - pca_kmeans
+  - ae_kmeans
+  - cae_kmeans
+  - vae_gmm
+noise_sweep:
+  enabled: true
+  datasets:
+  - volve
+  - f3
+  snr_db:
+  - 30
+  - 20
+  - 10
+  - 5
+  - 0
+  seeds:
+  - 0
+  - 1
+  - 2
+  data_seed: 0
+latent_sensitivity:
+  enabled: true
+  dims:
+  - 8
+  - 16
+  - 32
+  methods:
+  - ae_kmeans
+  - cae_kmeans
+  - vae_gmm
+  extra_algorithms:
+  - agglomerative
+  max_epochs: 1000
+convergence:
+  archive: archive/ae60
+attribute_ae:
+  enabled: true
+  dims:
+  - 3
+  - 5
+  - 8
+  hidden:
+  - 64
+  - 32
+  algorithms:
+  - kmeans
+  - gmm
+  - agglomerative
+  train: {}
+dhi_baseline:
+  enabled: true
+  scores:
+  - dhi
+  - envelope
+  - sweetness
+  rules:
+  - top_1_over_k
+  - mean_plus_1sd
+  - mean_plus_2sd
+  - otsu
+  - matched
+  matched_method: kmeans
+  sweep_quantiles:
+    start: 0.5
+    stop: 0.995
+    n: 100
+f3_reference:
+  enabled: true
+  zone_quantiles:
+  - 0.25
+  - 0.1
+  - 0.5
+  min_zone_traces: 25
+  baseline_rules:
+  - matched
+  - mean_plus_1sd
+  map_method: kmeans
+volve_wells:
+  enabled: true
+  time_shifts:
+  - -2
+  - -1
+  - 1
+  - 2
+  lateral_shifts:
+  - - 1
+    - 0
+  - - -1
+    - 0
+  - - 0
+    - 1
+  - - 0
+    - -1
+  n_bootstrap: 2000
+  bootstrap_seed: 0
+  checkshots_zip: Well logs/08.VSP_VELOCITY.zip
+avo:
+  enabled: true
+  dataset: volve
+  angle_ranges_deg:
+    near:
+    - 3.0
+    - 17.67
+    mid:
+    - 17.67
+    - 32.34
+    far:
+    - 32.34
+    - 47.0
+  algorithms:
+  - kmeans
+  - gmm
+  - agglomerative
+  ae_dim: 8
+  ae_hidden:
+  - 64
+  - 32
+  window_methods:
+  - ae_kmeans
+  - cae_kmeans
+  oracle_quantiles: 99
+manifest:
+  hash_max_mb: 200
+k_cross:
+  enabled: true
+  k_values:
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  summary_k:
+  - 4
+  - 10
+  methods:
+  - kmeans
+  - gmm
+  - fcm
+  - som
+  - agglomerative
+  - dbscan
+  - pca_kmeans
+  - ae_kmeans
+  - cae_kmeans
+  - vae_gmm
+  ablation_cells:
+  - - pca
+    - agglomerative
+  - - ae
+    - agglomerative
+  - - cae
+    - agglomerative
+  - - vae
+    - agglomerative
+  - - cae
+    - gmm
+ablation:
+  enabled: true
+  representations:
+  - attributes
+  - pca
+  - ae
+  - cae
+  - vae
+  algorithms:
+  - kmeans
+  - gmm
+  - fcm
+  - agglomerative
+  - som
+figures:
+  formats:
+  - png
+  - pdf
+  dpi: 600
+  embedding: tsne
+  embedding_points: 4000

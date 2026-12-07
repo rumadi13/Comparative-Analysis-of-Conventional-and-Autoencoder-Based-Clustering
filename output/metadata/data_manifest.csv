@@ -1,0 +1,17 @@
+dataset,role,path,container,member,size_bytes,crc32,container_size_bytes,modified,sha256
+f3,seismic,F3_Demo_2023/Rawdata/Seismic_data.sgy,F3_Demo_2023.zip,F3_Demo_2023/Rawdata/Seismic_data.sgy,699003060,06d1c94a,4782432978.0,2026-05-25T10:27:09,
+f3,survey definition,F3_Demo_2023/.survey,F3_Demo_2023.zip,F3_Demo_2023/.survey,779,d412959c,4782432978.0,2026-05-25T10:27:09,
+f3,reference outline,F3_Demo_2023/Locations/Shallow_Bright_Spot.pck,F3_Demo_2023.zip,F3_Demo_2023/Locations/Shallow_Bright_Spot.pck,1643,5ecfdfb0,4782432978.0,2026-05-25T10:27:09,
+f3,horizon FS8,F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-FS8.txt,F3_Demo_2023.zip,F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-FS8.txt,21678870,929271b0,4782432978.0,2026-05-25T10:27:09,
+f3,horizon Truncation,F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-Truncation.txt,F3_Demo_2023.zip,F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-Truncation.txt,21711035,ce61f865,4782432978.0,2026-05-25T10:27:09,
+f3,horizon Shallow,F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-Shallow.txt,F3_Demo_2023.zip,F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-Shallow.txt,22244600,0741ffd6,4782432978.0,2026-05-25T10:27:09,
+penobscot,seismic,Penobscot/Seismics/1-PSTM_stack_agc.cbvs,Penobscot.zip,Penobscot/Seismics/1-PSTM_stack_agc.cbvs,873080784,bbcba38c,9264275219.0,2026-05-11T11:23:29,
+penobscot,survey definition,Penobscot/.survey,Penobscot.zip,Penobscot/.survey,1261,8780acbd,9264275219.0,2026-05-11T11:23:29,
+volve,seismic,volve dataset/Seismic/ST0202R08_PZ_PSDM_NEAR_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy,,,1104999800,,,2026-11-05T05:32:25,
+volve,seismic,volve dataset/Seismic/ST0202R08_PZ_PSDM_MID_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy,,,1104999800,,,2026-11-05T05:32:19,
+volve,seismic,volve dataset/Seismic/ST0202R08_PZ_PSDM_FAR_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy,,,1104999800,,,2026-11-04T21:40:12,
+volve,well logs (CPI),volve dataset/Well logs/05.PETROPHYSICAL INTERPRETATION.zip,,,54745280,,,2026-11-05T03:49:22,7af508c29f94f860b35026ca6f4caedba7ced7546116a57a3081ed35acc604ad
+volve,well surveys (definitive),volve dataset/Well_technical_data/WellWellbore.zip,,,4877640,,,2026-11-14T06:36:25,6453a3e3f8e087e8e67723193eccfc43bf10451d74e4e3cd1f3261df7f548bfc
+volve,checkshots / VSP (time-depth check),volve dataset/Well logs/08.VSP_VELOCITY.zip,,,818750948,,,2026-11-14T08:32:21,
+volve,well picks,volve dataset/metadata/Volve_well_picks.csv,,,36016,,,2026-05-30T07:05:37,53ed9f062d53a584d05ad9388763a1844ecb5a580e216752dff86fad15e6e1a6
+volve,horizons,volve dataset/Horizon/Horizons_TWT.zip,,,86824106,,,2026-11-05T04:23:59,2eb5484c75b977ea8d6bd74ea52daba80f62bd6d912a9a8f66f721f9ab78cca5

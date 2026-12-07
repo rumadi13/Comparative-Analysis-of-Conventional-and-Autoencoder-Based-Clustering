@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Seismic attributes used as clustering features.}
+\label{tab:Table2_attributes}
+\small
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Attribute} & \textbf{Definition} & \textbf{Hydrocarbon relevance} & \textbf{Reference} & \textbf{Log-transformed} & \textbf{Window channel} \\
+\midrule
+Amplitude & x(t) / RMS(ROI) & Polarity and amplitude of reflections (bright/dim spots) & Brown (2011) & no & yes \\
+Instantaneous amplitude & A(t) = |x(t) + iH[x](t)| & Reflection strength; bright-spot DHI & Taner et al. (1979) & yes & yes \\
+Cosine of instantaneous phase & cos $\phi$(t) & Reflector continuity; flat spots and terminations & Taner et al. (1979) & no & no \\
+Instantaneous frequency & f(t) = (1/2$\pi$) d$\phi$/dt (A$^2$-weighted) & Low-frequency shadows beneath gas & Barnes (1993); Taner et al. (1979) & no & yes \\
+Instantaneous bandwidth & |d ln A/dt| / 2$\pi$ & Absorption / attenuation & Barnes (1993) & yes & no \\
+RMS amplitude & $\sqrt{}$(mean x$^2$ over window) & Windowed amplitude anomaly & Chopra \& Marfurt (2007) & yes & no \\
+Sweetness & A(t) / $\sqrt{}$f(t) & Sand-prone, gas-charged intervals & Hart (2008) & yes & no \\
+Relative acoustic impedance & $\int$x dt (low-cut) & Impedance contrast; lithology/fluid & Latimer et al. (2000) & no & no \\
+Spectral magnitude (low) & |x $\ast$ g(f\_low)| & Low-frequency energy anomalies & Castagna et al. (2003) & yes & no \\
+Spectral magnitude (high) & |x $\ast$ g(f\_high)| & High-frequency energy loss below gas & Castagna et al. (2003) & yes & no \\
+Low/high spectral ratio & ln(A\_low / A\_high) & Frequency-dependent attenuation (gas) & Castagna et al. (2003) & no & no \\
+\bottomrule
+\end{tabular}
+\end{table}

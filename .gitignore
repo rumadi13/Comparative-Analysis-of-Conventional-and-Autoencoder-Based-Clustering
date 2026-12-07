@@ -1,0 +1,24 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# local caches (ROI extracts, attribute cubes): regenerated automatically
+cache/
+cache_quick/
+
+# smoke-test outputs and logs
+output_quick/
+output/logs/
+*.log
+
+# large binary results (regenerate with `python -m hcclust run`)
+output/predictions/
+output/models/
+
+# results of earlier configurations, used only for optional before/after tables (see README)
+output/archive/

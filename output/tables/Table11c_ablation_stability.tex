@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Representation $\times$ clustering-algorithm ablation: stability (ARI across seeds), mean over datasets (mean $\pm$ s.d.; s.d. over datasets).}
+\label{tab:Table11c_ablation_stability}
+\small
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Representation} & \textbf{K-Means} & \textbf{GMM} & \textbf{FCM} & \textbf{Ward-HC} & \textbf{SOM} \\
+\midrule
+Attributes (11-D) & 0.962 $\pm$ 0.045* & 0.792 $\pm$ 0.205* & 0.934 $\pm$ 0.024* & 0.278 $\pm$ 0.030* & 0.296 $\pm$ 0.027* \\
+PCA scores (8-D) & 0.967 $\pm$ 0.032* & 0.655 $\pm$ 0.185 & \textbf{0.978 $\pm$ 0.006} & 0.240 $\pm$ 0.036 & 0.293 $\pm$ 0.030 \\
+AE latent (8-D) & 0.333 $\pm$ 0.126* & 0.347 $\pm$ 0.161 & 0.145 $\pm$ 0.069 & 0.182 $\pm$ 0.055 & 0.222 $\pm$ 0.121 \\
+CAE latent (8-D) & 0.469 $\pm$ 0.217* & 0.401 $\pm$ 0.214 & 0.381 $\pm$ 0.282 & 0.258 $\pm$ 0.162 & 0.276 $\pm$ 0.133 \\
+VAE latent (8-D) & 0.331 $\pm$ 0.105 & 0.400 $\pm$ 0.182* & 0.244 $\pm$ 0.108 & 0.162 $\pm$ 0.060 & 0.173 $\pm$ 0.063 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize{Cells marked * are identical to a method of the main comparison. Latent representations are those of the trained PCA+K-Means, AE+K-Means, CAE+K-Means and VAE+GMM models of the same seed (no retraining); only the clustering step changes. Best cell in bold.}
+\end{table}

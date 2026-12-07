@@ -1,0 +1,81 @@
+{
+  "format": "SEG-Y (format code 3)",
+  "ntraces_file": 600515,
+  "samples_file": 462,
+  "dt_file_ms": 4.0,
+  "dead_trace_fraction": 0.0,
+  "source_path": "F3_Demo_2023/Rawdata/Seismic_data.sgy",
+  "survey_name": "F3 Demo 2023",
+  "crs": "ED50 / UTM zone 31N",
+  "bin_size_m": [
+    24.999401768259688,
+    25.00000557697726
+  ],
+  "roi": {
+    "il": [
+      100,
+      350
+    ],
+    "xl": [
+      850,
+      1250
+    ],
+    "t": [
+      0.36,
+      0.84
+    ]
+  },
+  "survey_inl_range": [
+    100,
+    750,
+    1
+  ],
+  "survey_crl_range": [
+    300,
+    1250,
+    1
+  ],
+  "survey_notes": "F3-block, offshore the Netherlands.\nLicensed under Creative Commons BY-SA 3.0. For more information, please refer to https://terranubis.com/datalist/free\n\n2023 version for OpendTect 7",
+  "key": "f3",
+  "label": "F3 (Dutch North Sea)",
+  "kind": "3d",
+  "shape": [
+    251,
+    401,
+    171
+  ],
+  "dt_ms": 4.0000000000000036,
+  "t_range_s": [
+    0.26,
+    0.94
+  ],
+  "analysis_t_s": [
+    0.36,
+    0.84
+  ],
+  "il_range": [
+    100,
+    350
+  ],
+  "xl_range": [
+    850,
+    1250
+  ],
+  "valid_fraction": 0.7076023391812866,
+  "set_sizes": {
+    "train": 60000,
+    "eval": 20000,
+    "inline_200": 48521,
+    "crossline_1040": 30371,
+    "tslice_540": 100651,
+    "band": 329238,
+    "surface": 100651
+  },
+  "reference_type": "polygon_window",
+  "horizons": [
+    "FS8",
+    "Truncation",
+    "Shallow"
+  ],
+  "reference_area_traces": 19301
+}

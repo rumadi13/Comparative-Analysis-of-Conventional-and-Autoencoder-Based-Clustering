@@ -1,0 +1,17 @@
+Test,Factor,Blocks,Levels,Friedman χ²,p-value,Nemenyi CD,Average ranks (1 = best)
+HC detection: F3 map F1,Representation,25,5,49.02,5.77e-10,1.22,CAE latent (8-D) 1.56; AE latent (8-D) 2.36; Attributes (11-D) 2.92; PCA scores (8-D) 3.88; VAE latent (8-D) 4.28
+HC detection: F3 map F1,Algorithm,25,5,51.87,1.47e-10,1.22,Ward-HC 2.24; K-Means 2.44; GMM 2.48; SOM 2.84; FCM 5.00
+HC detection: F3 map F1,Latent − attributes (Wilcoxon),25,5,–,–,–,"AE latent (8-D): Δ median +0.060 (higher in 18/25), p = 0.182; CAE latent (8-D): Δ median +0.046 (higher in 19/25), p = 0.0957; PCA scores (8-D): Δ median -0.202 (higher in 8/25), p = 0.00103; VAE latent (8-D): Δ median -0.233 (higher in 3/25), p = 6.56e-06"
+HC detection: F3 map F1,Best cell − best main-comparison cell (Wilcoxon over seeds),5,2,–,0.312,–,"CAE latent × Ward-HC 0.883 vs AE latent × K-Means 0.819: Δ mean +0.065, higher in 3/5 seeds"
+HC detection: Volve oracle F1,Representation,25,5,3.46,0.485,1.22,CAE latent (8-D) 2.64; PCA scores (8-D) 2.80; VAE latent (8-D) 3.04; Attributes (11-D) 3.12; AE latent (8-D) 3.40
+HC detection: Volve oracle F1,Algorithm,25,5,6.27,0.18,1.22,FCM 2.56; GMM 2.60; Ward-HC 3.12; K-Means 3.36; SOM 3.36
+HC detection: Volve oracle F1,Latent − attributes (Wilcoxon),25,5,–,–,–,"AE latent (8-D): Δ median -0.002 (higher in 11/25), p = 0.325; CAE latent (8-D): Δ median +0.008 (higher in 15/25), p = 0.396; PCA scores (8-D): Δ median +0.018 (higher in 15/25), p = 0.771; VAE latent (8-D): Δ median -0.001 (higher in 12/25), p = 0.916"
+"HC detection, pooled (F3 F1, Volve oracle F1)",Representation,50,5,27.52,1.56e-05,0.86,CAE latent (8-D) 2.10; AE latent (8-D) 2.88; Attributes (11-D) 3.02; PCA scores (8-D) 3.34; VAE latent (8-D) 3.66
+"HC detection, pooled (F3 F1, Volve oracle F1)",Algorithm,50,5,18.85,0.000842,0.86,GMM 2.54; Ward-HC 2.68; K-Means 2.90; SOM 3.10; FCM 3.78
+"HC detection, pooled (F3 F1, Volve oracle F1)",Latent − attributes (Wilcoxon),50,5,–,–,–,"AE latent (8-D): Δ median +0.003 (higher in 29/50), p = 0.304; CAE latent (8-D): Δ median +0.025 (higher in 34/50), p = 0.0297; PCA scores (8-D): Δ median -0.016 (higher in 23/50), p = 0.0137; VAE latent (8-D): Δ median -0.032 (higher in 15/50), p = 0.00013"
+Silhouette (attribute space),Representation,75,5,127.71,1.2e-26,0.70,Attributes (11-D) 1.36; CAE latent (8-D) 2.83; AE latent (8-D) 3.08; PCA scores (8-D) 3.75; VAE latent (8-D) 3.99
+Silhouette (attribute space),Algorithm,75,5,112.48,2.15e-23,0.70,K-Means 1.56; GMM 2.48; SOM 3.45; Ward-HC 3.57; FCM 3.93
+Silhouette (attribute space),Latent − attributes (Wilcoxon),75,5,–,–,–,"AE latent (8-D): Δ median -0.107 (higher in 8/75), p = 3.19e-11; CAE latent (8-D): Δ median -0.103 (higher in 8/75), p = 2.05e-09; PCA scores (8-D): Δ median -0.119 (higher in 7/75), p = 1.64e-09; VAE latent (8-D): Δ median -0.121 (higher in 4/75), p = 1.33e-13"
+Stability (ARI across seeds),Representation,15,5,36.00,2.89e-07,1.58,Attributes (11-D) 1.67; PCA scores (8-D) 1.80; CAE latent (8-D) 3.20; AE latent (8-D) 4.07; VAE latent (8-D) 4.27
+Stability (ARI across seeds),Algorithm,15,5,34.40,6.17e-07,1.58,K-Means 1.60; GMM 2.07; FCM 3.00; SOM 3.87; Ward-HC 4.47
+Stability (ARI across seeds),Latent − attributes (Wilcoxon),15,5,–,–,–,"AE latent (8-D): Δ median -0.471 (higher in 1/15), p = 0.000183; CAE latent (8-D): Δ median -0.339 (higher in 2/15), p = 0.00201; PCA scores (8-D): Δ median -0.001 (higher in 7/15), p = 0.72; VAE latent (8-D): Δ median -0.406 (higher in 0/15), p = 6.1e-05"

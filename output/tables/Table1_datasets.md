@@ -1,0 +1,9 @@
+**Table1_datasets.** Datasets, regions of interest and reference information.
+
+| Dataset                   | Data                                                         | ROI inline   | ROI crossline   | TWT window (s)   |   dt (ms) | Bin (m)     |   Traces | Train / eval voxels   | Reference                                                                                                            |
+|:--------------------------|:-------------------------------------------------------------|:-------------|:----------------|:-----------------|----------:|:------------|---------:|:----------------------|:---------------------------------------------------------------------------------------------------------------------|
+| F3 (Dutch North Sea)      | SEG-Y (format code 3)                                        | 100–350      | 850–1250        | 0.36–0.84        |         4 | 25 × 25     |  100,651 | 60,000 / 20,000       | Interpreted bright-spot outline (19301 traces)                                                                       |
+| Penobscot (Scotian Shelf) | OpendTect CBVS (int16)                                       | 1120–1380    | 1000–1260       | 1.80–2.80        |         4 | 12.5 × 25   |   68,121 | 60,000 / 20,000       | Wells: L-30 (shows), B-41 (dry)                                                                                      |
+| Volve (Central North Sea) | SEG-Y (format code 1), mean of 3 PSDM angle stacks (PP time) | 10010–10260  | 2110–2350       | 2.40–2.90        |         4 | 12.5 × 12.5 |   60,491 | 60,000 / 20,000       | CPI petrophysical classes on 1,260 voxels along 18 well paths (583 non-reservoir, 257 water-bearing, 420 HC-bearing) |
+
+*F3: CC BY-SA 3.0 (dGB Earth Sciences); Penobscot: Nova Scotia Department of Energy / dGB (CC BY-SA 3.0); Volve: Equinor Open Data Licence.*

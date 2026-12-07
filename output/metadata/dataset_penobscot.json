@@ -1,0 +1,94 @@
+{
+  "format": "OpendTect CBVS (int16)",
+  "ntraces_file": 288904,
+  "samples_file": 1501,
+  "dt_file_ms": 4.000000189989805,
+  "dead_trace_fraction": 0.0011303415980387838,
+  "source_path": "Penobscot/Seismics/1-PSTM_stack_agc.cbvs",
+  "survey_name": "Penobscot",
+  "crs": "",
+  "bin_size_m": [
+    12.495779845965508,
+    25.00534302880662
+  ],
+  "roi": {
+    "il": [
+      1120,
+      1380
+    ],
+    "xl": [
+      1000,
+      1260
+    ],
+    "t": [
+      1.8,
+      2.8
+    ]
+  },
+  "survey_inl_range": [
+    1000,
+    1600,
+    1
+  ],
+  "survey_crl_range": [
+    1000,
+    1481,
+    1
+  ],
+  "survey_notes": "Rights:\nThe Seismic data is owned by Nova Scotia Department of Energy. Nova Scotia Department of Energy permits dGB to distribute of the seismic data and as well as derived data provided that \"Nova Scotia Department of Energy\" is acknowledged as the owner of the original seismic data.\nInterpretations and attribute volumes: dGB Beheer B.V. Released under the Creative Commons BY-SA license (http://creativecommons.org/licenses/by-sa/3.0/).\n\n\nPENOBSCOT 3D (2007)\n\nDry Wells: L-30 and B-41\nB-41 44 10'02.44\", 60 06'32.72\" (1977) - Dry hole\nL-30 44 09'43.55\", 60 04'09.33\" (1976) - Oil and Gas shows\n\nProjections: NAD 27 Clarke 1866 Ellipsoid, UTM 20N\nAzimuth - 62 23 59.284\nPerimeter 41.00km\n\nFor more information: http://www.cnsopb.ns.ca/ and http://www.gov.ns.ca/energy/",
+  "key": "penobscot",
+  "label": "Penobscot (Scotian Shelf)",
+  "kind": "3d",
+  "shape": [
+    261,
+    261,
+    301
+  ],
+  "dt_ms": 4.0000000000000036,
+  "t_range_s": [
+    1.7,
+    2.9
+  ],
+  "analysis_t_s": [
+    1.8,
+    2.8
+  ],
+  "il_range": [
+    1120,
+    1380
+  ],
+  "xl_range": [
+    1000,
+    1260
+  ],
+  "valid_fraction": 0.8329444659763863,
+  "set_sizes": {
+    "train": 60000,
+    "eval": 20000,
+    "inline_1177": 65260,
+    "crossline_1153": 65511,
+    "tslice_2300": 68044,
+    "well_L-30": 2259,
+    "well_B-41": 2259
+  },
+  "reference_type": "wells",
+  "horizons": [],
+  "wells": [
+    {
+      "name": "L-30",
+      "il": 1177.021019517483,
+      "xl": 1152.6490708092817,
+      "expected": "hc_shows",
+      "note": "1976, oil and gas shows",
+      "t_window": null
+    },
+    {
+      "name": "B-41",
+      "il": 1329.2309061900326,
+      "xl": 1047.7843287887752,
+      "expected": "dry",
+      "note": "1977, dry hole",
+      "t_window": null
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+# Smoke-test profile: small ROIs, 2 seeds, few epochs (~minutes). Writes to output_quick/.
+extends: default.yaml
+
+project:
+  output_dir: output_quick
+  cache_dir: cache_quick
+  seeds: [0, 1]
+
+datasets:
+  f3:
+    roi: {il: [120, 220], xl: [950, 1150], t: [0.44, 0.64]}
+    display: {inlines: [180], crosslines: [1040], time_slices: [0.54]}
+  penobscot:
+    roi: {il: [1160, 1200], xl: [1130, 1170], t: [2.00, 2.40]}
+    display: {inlines: [1177], crosslines: [1153], time_slices: [2.20], well_radius: 1}
+  volve:
+    segy:
+      roi: {il: [10140, 10170], xl: [2150, 2260], t: [2.45, 2.75]}
+    display: {inlines: [10150], crosslines: [2200], time_slices: [2.58]}
+    synthetic: {n_realizations: 6}
+
+features:
+  n_train: 6000
+  n_eval: 3000
+
+methods:
+  ae_kmeans:  {epochs: 4}
+  cae_kmeans: {epochs: 4}
+  vae_gmm:    {epochs: 4, kl_warmup_epochs: 2}
+  dec:        {epochs: 4, max_epochs_dec: 3}
+  som:        {epochs: 5}
+
+k_analysis:
+  k_values: [4, 8]
+  methods: [kmeans, cae_kmeans]
+
+noise_sweep:
+  snr_db: [20, 5]
+  seeds: [0]
+
+latent_sensitivity:
+  dims: [8, 16]
+
+attribute_ae:
+  dims: [3, 8]
+  train: {epochs: 6}
+
+dhi_baseline:
+  sweep_quantiles: {start: 0.5, stop: 0.99, n: 20}
+
+k_cross:
+  k_values: [4, 6, 8]
+  summary_k: [4, 8]
+  methods: [kmeans, agglomerative, dbscan, pca_kmeans, ae_kmeans, cae_kmeans]
+  ablation_cells: [[ae, agglomerative], [cae, gmm]]
+
+figures:
+  dpi: 200
+  embedding: pca
+  embedding_points: 1500

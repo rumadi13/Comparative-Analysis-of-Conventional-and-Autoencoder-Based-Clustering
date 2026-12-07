@@ -1,0 +1,114 @@
+{
+ "dataset": "volve",
+ "n_wellpath_voxels": 1260,
+ "hc_prevalence": 0.3333333333333333,
+ "all_hc_baseline_f1": 0.5,
+ "avo": {
+  "angle_ranges_deg": {
+   "near": [
+    3.0,
+    17.67
+   ],
+   "mid": [
+    17.67,
+    32.34
+   ],
+   "far": [
+    32.34,
+    47.0
+   ]
+  },
+  "sin2": [
+   0.037280151926665894,
+   0.1821723986897813,
+   0.40851559072625204
+  ],
+  "norm": 0.03079920309344629
+ },
+ "attributes": [
+  "avo_intercept",
+  "avo_gradient",
+  "avo_product",
+  "far_near_env"
+ ],
+ "algorithms": [
+  "kmeans",
+  "gmm",
+  "agglomerative"
+ ],
+ "window_methods": [
+  "ae_kmeans",
+  "cae_kmeans"
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "ae_dim": 8,
+ "oracle_f1_mean": {
+  "ae_post_avo|agglomerative": 0.5291625726681266,
+  "ae_post_avo|gmm": 0.5283368305844565,
+  "ae_post_avo|kmeans": 0.5479715617201952,
+  "angle_windows|ae_kmeans": 0.5053756369409641,
+  "angle_windows|cae_kmeans": 0.511748883869245,
+  "avo|agglomerative": 0.5621956595983086,
+  "avo|gmm": 0.5501162061815903,
+  "avo|kmeans": 0.5782363074428738,
+  "post|agglomerative": 0.5056258556158921,
+  "post|gmm": 0.5178311231910986,
+  "post|kmeans": 0.4795186730000404,
+  "post_avo|agglomerative": 0.5564386502204892,
+  "post_avo|gmm": 0.4850076603728491,
+  "post_avo|kmeans": 0.5439732178016834,
+  "post_windows|ae_kmeans": 0.5037865149008492,
+  "post_windows|cae_kmeans": 0.5447230177640633
+ },
+ "best": {
+  "representation": "avo",
+  "algorithm": "kmeans",
+  "oracle_f1": 0.5782363074428738
+ },
+ "n_above_baseline": 18,
+ "n_cells": 20,
+ "well_bootstrap": {
+  "n_significant_above_baseline": 3,
+  "top": [
+   {
+    "representation": "avo",
+    "algorithm": "kmeans",
+    "oracle_f1": 0.5782363074428738,
+    "diff": 0.0782363074428738,
+    "diff_ci": [
+     0.026432537150605503,
+     0.13440893075864108
+    ],
+    "p_above": 1.0
+   },
+   {
+    "representation": "avo",
+    "algorithm": "agglomerative",
+    "oracle_f1": 0.5621956595983086,
+    "diff": 0.06219565959830864,
+    "diff_ci": [
+     0.015257644789907963,
+     0.11823328203681802
+    ],
+    "p_above": 1.0
+   },
+   {
+    "representation": "post_avo",
+    "algorithm": "agglomerative",
+    "oracle_f1": 0.5564386502204892,
+    "diff": 0.05643865022048922,
+    "diff_ci": [
+     -0.0034705878202193727,
+     0.13142744334061982
+    ],
+    "p_above": 0.967
+   }
+  ]
+ }
+}

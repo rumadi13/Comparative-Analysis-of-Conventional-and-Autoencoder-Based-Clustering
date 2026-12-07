@@ -1,0 +1,6 @@
+Attribute,Best threshold rule,Flagged voxels,F1,Δ vs all-HC baseline
+AVO intercept A,<= 0.831,78 %,0.560,+0.060
+AVO gradient B,>= -4.71,92 %,0.524,+0.024
+A·B,>= -3.88,64 %,0.587,+0.087
+Envelope far − near,>= -1.66,76 %,0.559,+0.059
+dhi_score (post-stack),<= 0.484,74 %,0.564,+0.064

@@ -1,0 +1,4 @@
+Dataset,k used,Silhouette-optimal k,Davies–Bouldin-optimal k,Detection-optimal k,HDBSCAN (min cluster 150),HDBSCAN (min cluster 30),DBSCAN at k used: largest cluster
+F3,6,3 (3–4),4 (3–10),7.5 (3–10) [map F1],"2 clusters, 97% noise","2 clusters, 64% noise",99%
+Penobscot,6,3 (3–4),5 (3–10),–,"2 clusters, 95% noise","2 clusters, 95% noise",100%
+Volve,6,3 (3–4),4 (3–10),4.5 (3–10) [ARI],"2 clusters, 94% noise","2 clusters, 94% noise",100%

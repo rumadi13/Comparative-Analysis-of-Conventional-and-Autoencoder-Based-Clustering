@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Volve: ARI against the CPI well-path classes versus the SNR of added spectrally shaped random noise (mean over seeds; columns ordered from least to most noise).}
+\label{tab:Table8c_noise_Volve_ari}
+\small
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Method} & \textbf{30 dB} & \textbf{20 dB} & \textbf{10 dB} & \textbf{5 dB} & \textbf{0 dB} \\
+\midrule
+K-Means & 0.028 & 0.026 & 0.018 & 0.012 & 0.002 \\
+GMM & 0.030 & 0.025 & 0.015 & 0.008 & 0.004 \\
+FCM & \textbf{0.039} & \textbf{0.035} & \textbf{0.036} & 0.015 & 0.009 \\
+SOM & 0.031 & 0.020 & 0.016 & 0.012 & 0.005 \\
+Ward-HC & 0.039 & 0.021 & 0.014 & 0.003 & 0.002 \\
+DBSCAN & 0.000 & 0.000 & -0.000 & -0.000 & 0.000 \\
+PCA+K-Means & 0.020 & 0.017 & 0.010 & \textbf{0.016} & 0.008 \\
+AE+K-Means & 0.010 & 0.010 & 0.009 & 0.012 & \textbf{0.009} \\
+CAE+K-Means & 0.006 & 0.002 & 0.003 & 0.007 & 0.004 \\
+VAE+GMM & 0.009 & 0.006 & 0.004 & 0.011 & 0.007 \\
+IDEC & 0.009 & 0.007 & 0.005 & 0.006 & 0.002 \\
+\bottomrule
+\end{tabular}
+\end{table}

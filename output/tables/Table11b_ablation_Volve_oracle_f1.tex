@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Representation $\times$ clustering-algorithm ablation: Volve oracle HC F1 (mean $\pm$ s.d.; over seeds).}
+\label{tab:Table11b_ablation_Volve_oracle_f1}
+\small
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Representation} & \textbf{K-Means} & \textbf{GMM} & \textbf{FCM} & \textbf{Ward-HC} & \textbf{SOM} \\
+\midrule
+Attributes (11-D) & 0.480 $\pm$ 0.001* & 0.518 $\pm$ 0.001* & \textbf{0.548 $\pm$ 0.001*} & 0.506 $\pm$ 0.034* & 0.507 $\pm$ 0.018* \\
+PCA scores (8-D) & 0.503 $\pm$ 0.001* & 0.534 $\pm$ 0.005 & 0.525 $\pm$ 0.003 & 0.512 $\pm$ 0.031 & 0.497 $\pm$ 0.015 \\
+AE latent (8-D) & 0.504 $\pm$ 0.034* & 0.499 $\pm$ 0.029 & 0.504 $\pm$ 0.015 & 0.507 $\pm$ 0.047 & 0.506 $\pm$ 0.028 \\
+CAE latent (8-D) & 0.545 $\pm$ 0.016* & 0.507 $\pm$ 0.021 & 0.503 $\pm$ 0.026 & 0.508 $\pm$ 0.025 & 0.539 $\pm$ 0.030 \\
+VAE latent (8-D) & 0.500 $\pm$ 0.033 & 0.524 $\pm$ 0.027* & 0.513 $\pm$ 0.032 & 0.530 $\pm$ 0.023 & 0.485 $\pm$ 0.041 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize{Cells marked * are identical to a method of the main comparison. Latent representations are those of the trained PCA+K-Means, AE+K-Means, CAE+K-Means and VAE+GMM models of the same seed (no retraining); only the clustering step changes. Best cell in bold. Prevalence baseline (every voxel labelled HC): F1 = 0.500; 20 of 25 cells exceed it (maximum 0.548), so differences between cells are differences between near-baseline partitions, not detection.}
+\end{table}

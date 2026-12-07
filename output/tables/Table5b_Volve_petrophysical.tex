@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\caption{Volve 3D: agreement with the CPI petrophysical classes of 1,260 voxels along 18 well paths (mean $\pm$ s.d. over seeds).}
+\label{tab:Table5b_Volve_petrophysical}
+\small
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Family} & \textbf{Method} & \textbf{ARI} & \textbf{NMI} & \textbf{V-measure} & \textbf{HC F1 (DHI rule)} & \textbf{MCC} & \textbf{Oracle HC F1} \\
+\midrule
+Conventional & K-Means & 0.029 $\pm$ 0.000 & \textbf{0.053 $\pm$ 0.000} & \textbf{0.053 $\pm$ 0.000} & 0.047 $\pm$ 0.002 & -0.159 $\pm$ 0.002 & 0.480 $\pm$ 0.001 \\
+Conventional & GMM & 0.027 $\pm$ 0.000 & 0.047 $\pm$ 0.000 & 0.047 $\pm$ 0.000 & \textbf{0.081 $\pm$ 0.000} & -0.111 $\pm$ 0.000 & 0.518 $\pm$ 0.001 \\
+Conventional & FCM & \textbf{0.039 $\pm$ 0.003} & 0.046 $\pm$ 0.001 & 0.046 $\pm$ 0.001 & 0.006 $\pm$ 0.009 & \textbf{-0.074 $\pm$ 0.065} & \textbf{0.548 $\pm$ 0.001} \\
+Conventional & SOM & 0.027 $\pm$ 0.009 & 0.047 $\pm$ 0.004 & 0.047 $\pm$ 0.004 & 0.038 $\pm$ 0.013 & -0.160 $\pm$ 0.020 & 0.507 $\pm$ 0.018 \\
+Conventional & Ward-HC & 0.029 $\pm$ 0.009 & 0.048 $\pm$ 0.009 & 0.048 $\pm$ 0.009 & 0.051 $\pm$ 0.032 & -0.167 $\pm$ 0.022 & 0.506 $\pm$ 0.034 \\
+Conventional & DBSCAN & -0.000 $\pm$ 0.001 & 0.001 $\pm$ 0.001 & 0.001 $\pm$ 0.001 & 0.500 $\pm$ 0.000 & 0.006 $\pm$ 0.009 & 0.500 $\pm$ 0.000 \\
+Conventional & PCA+K-Means & 0.020 $\pm$ 0.000 & 0.042 $\pm$ 0.000 & 0.042 $\pm$ 0.000 & 0.068 $\pm$ 0.002 & -0.136 $\pm$ 0.001 & 0.503 $\pm$ 0.001 \\
+\midrule
+Autoencoder & AE+K-Means & 0.010 $\pm$ 0.007 & 0.033 $\pm$ 0.007 & 0.033 $\pm$ 0.007 & 0.071 $\pm$ 0.017 & -0.124 $\pm$ 0.009 & 0.504 $\pm$ 0.034 \\
+Autoencoder & CAE+K-Means & 0.000 $\pm$ 0.003 & 0.046 $\pm$ 0.006 & 0.046 $\pm$ 0.006 & 0.024 $\pm$ 0.022 & -0.123 $\pm$ 0.009 & 0.545 $\pm$ 0.016 \\
+Autoencoder & VAE+GMM & 0.003 $\pm$ 0.007 & 0.035 $\pm$ 0.009 & 0.035 $\pm$ 0.009 & 0.064 $\pm$ 0.015 & -0.125 $\pm$ 0.023 & 0.524 $\pm$ 0.027 \\
+Autoencoder & IDEC & 0.006 $\pm$ 0.004 & 0.033 $\pm$ 0.004 & 0.033 $\pm$ 0.004 & 0.050 $\pm$ 0.010 & -0.114 $\pm$ 0.008 & 0.490 $\pm$ 0.020 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize{Classes from the operator's CPI: non-reservoir if VSH > 0.5 or PHIF < 0.08; otherwise HC-bearing if SW < 0.6, else water-bearing (non-reservoir: 583, water-bearing reservoir: 257, HC-bearing reservoir: 420). Oracle HC F1 = best single cluster or pair chosen with the labels (upper bound, not label-free). Prevalence baseline (every voxel labelled HC): F1 = 0.500. DBSCAN: degenerate partition (HC-candidate cluster $\geq$ 95\% of the voxels); its scores reflect class prevalence, not detection, and it is not marked as best.}
+\end{table}

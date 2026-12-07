@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{Effect of training the autoencoders to convergence: mean over seeds with the previous 60-epoch models $\rightarrow$ with the converged models (same voxels, seeds, k and evaluation).}
+\label{tab:Table14_convergence_effect}
+\small
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Method} & \textbf{F3 map F1} & \textbf{F3 oracle F1} & \textbf{Volve oracle F1 (earlier well ref.)} & \textbf{Volve ARI (earlier well ref.)} & \textbf{Stability (ARI)} & \textbf{F3 fit time (s)} \\
+\midrule
+AE+K-Means & 0.720 $\rightarrow$ 0.819 & 0.720 $\rightarrow$ 0.819 & 0.591 $\rightarrow$ 0.590 & 0.016 $\rightarrow$ 0.020 & 0.344 $\rightarrow$ 0.333 & 62 $\rightarrow$ 163 \\
+CAE+K-Means & 0.605 $\rightarrow$ 0.761 & 0.611 $\rightarrow$ 0.761 & 0.621 $\rightarrow$ 0.621 & 0.006 $\rightarrow$ 0.013 & 0.513 $\rightarrow$ 0.469 & 341 $\rightarrow$ 1166 \\
+VAE+GMM & 0.718 $\rightarrow$ 0.691 & 0.776 $\rightarrow$ 0.719 & 0.557 $\rightarrow$ 0.588 & -0.006 $\rightarrow$ 0.006 & 0.397 $\rightarrow$ 0.400 & 94 $\rightarrow$ 196 \\
+IDEC & 0.557 $\rightarrow$ 0.678 & 0.573 $\rightarrow$ 0.683 & 0.571 $\rightarrow$ 0.557 & 0.009 $\rightarrow$ 0.012 & 0.485 $\rightarrow$ 0.412 & 211 $\rightarrow$ 1837 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize{Previous results are kept in the archive folder named in the configuration (convergence.archive). Volve: the 60-epoch models were scored against an earlier well reference (picks-based well trajectories, 825 voxels) and were not archived, so they cannot be rescored against the current reference (1260 voxels); the Volve columns compare both model versions against that earlier reference (archived as volve\_picks/tables\_before\_survey). Current-reference values: Table 5b and Table 21.}
+\end{table}

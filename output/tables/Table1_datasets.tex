@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Datasets, regions of interest and reference information.}
+\label{tab:Table1_datasets}
+\small
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Dataset} & \textbf{Data} & \textbf{ROI inline} & \textbf{ROI crossline} & \textbf{TWT window (s)} & \textbf{dt (ms)} & \textbf{Bin (m)} & \textbf{Traces} & \textbf{Train / eval voxels} & \textbf{Reference} \\
+\midrule
+F3 (Dutch North Sea) & SEG-Y (format code 3) & 100--350 & 850--1250 & 0.36--0.84 & 4 & 25 $\times$ 25 & 100,651 & 60,000 / 20,000 & Interpreted bright-spot outline (19301 traces) \\
+\midrule
+Penobscot (Scotian Shelf) & OpendTect CBVS (int16) & 1120--1380 & 1000--1260 & 1.80--2.80 & 4 & 12.5 $\times$ 25 & 68,121 & 60,000 / 20,000 & Wells: L-30 (shows), B-41 (dry) \\
+\midrule
+Volve (Central North Sea) & SEG-Y (format code 1), mean of 3 PSDM angle stacks (PP time) & 10010--10260 & 2110--2350 & 2.40--2.90 & 4 & 12.5 $\times$ 12.5 & 60,491 & 60,000 / 20,000 & CPI petrophysical classes on 1,260 voxels along 18 well paths (583 non-reservoir, 257 water-bearing, 420 HC-bearing) \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize{F3: CC BY-SA 3.0 (dGB Earth Sciences); Penobscot: Nova Scotia Department of Energy / dGB (CC BY-SA 3.0); Volve: Equinor Open Data Licence.}
+\end{table}

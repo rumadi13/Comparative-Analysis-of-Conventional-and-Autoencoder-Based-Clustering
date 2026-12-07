@@ -1,0 +1,5 @@
+Wellbore,Time-depth data,Levels,"TVD vs survey, median / max (m)","Picks in window: n, |Δ| median / max (ms)",CPI samples,|ΔTWT| median / max (ms),Same 4 ms sample,Other wells' checkshots |Δ| (ms),dTWT/dz (ms/m)
+15/9-19A,VSP listing,185,-0.0 / 0.0,"8, 1.3 / 1.7",1965,0.6 / 1.4,0.83,16.9,0.549
+15/9-19BT2,VSP listing,133,-0.4 / 2.6,"9, 0.7 / 2.0",2897,1.5 / 3.4,0.60,25.3,0.562
+15/9-F-11T2,"checkshot, optimized",249,-1.2 / 2.5,"9, 2.2 / 6.2",1932,2.3 / 3.1,0.44,2.8,0.562
+15/9-F-15A,"checkshot, single",188,-1.0 / 1.3,"5, 0.0 / 0.0",7739,1.9 / 5.5,0.47,6.6,0.500

@@ -1,0 +1,47 @@
+\begin{table}[htbp]
+\centering
+\caption{Run-to-run stability (pairwise ARI between seeds on identical evaluation voxels) and CPU run time.}
+\label{tab:Table6_stability_runtime}
+\small
+\begin{tabular}{llccc}
+\toprule
+\textbf{Dataset} & \textbf{Method} & \textbf{Stability ARI} & \textbf{Fit time (s)} & \textbf{Predict (s / 10$^5$ voxels)} \\
+\midrule
+F3 & K-Means & 0.910 $\pm$ 0.042 & 2.0 $\pm$ 1.3 & 0.08 $\pm$ 0.02 \\
+F3 & GMM & 0.790 $\pm$ 0.232 & 12.7 $\pm$ 1.7 & 0.19 $\pm$ 0.02 \\
+F3 & FCM & \textbf{0.961 $\pm$ 0.013} & 10.9 $\pm$ 1.4 & 0.15 $\pm$ 0.01 \\
+F3 & SOM & 0.324 $\pm$ 0.046 & 3.6 $\pm$ 0.3 & 0.14 $\pm$ 0.01 \\
+F3 & Ward-HC & 0.299 $\pm$ 0.031 & 3.4 $\pm$ 0.2 & 9.99 $\pm$ 0.72 \\
+F3 & DBSCAN & 0.693 $\pm$ 0.074 & 87.2 $\pm$ 1.5 & 11.84 $\pm$ 1.04 \\
+F3 & PCA+K-Means & 0.930 $\pm$ 0.045 & 0.9 $\pm$ 0.1 & 0.18 $\pm$ 0.01 \\
+F3 & AE+K-Means & 0.236 $\pm$ 0.055 & 162.8 $\pm$ 26.6 & 0.56 $\pm$ 0.17 \\
+F3 & CAE+K-Means & 0.529 $\pm$ 0.094 & 1165.8 $\pm$ 290.2 & 1.74 $\pm$ 0.68 \\
+F3 & VAE+GMM & 0.377 $\pm$ 0.045 & 196.1 $\pm$ 17.3 & 0.55 $\pm$ 0.10 \\
+F3 & IDEC & 0.435 $\pm$ 0.102 & 1837.0 $\pm$ 332.5 & 1.84 $\pm$ 0.74 \\
+\midrule
+Penobscot & K-Means & \textbf{0.986 $\pm$ 0.006} & 1.3 $\pm$ 0.3 & 0.06 $\pm$ 0.01 \\
+Penobscot & GMM & 0.588 $\pm$ 0.205 & 11.8 $\pm$ 2.1 & 0.18 $\pm$ 0.02 \\
+Penobscot & FCM & 0.928 $\pm$ 0.031 & 12.0 $\pm$ 1.0 & 0.17 $\pm$ 0.01 \\
+Penobscot & SOM & 0.270 $\pm$ 0.030 & 4.1 $\pm$ 0.2 & 0.15 $\pm$ 0.02 \\
+Penobscot & Ward-HC & 0.244 $\pm$ 0.034 & 3.7 $\pm$ 0.2 & 9.95 $\pm$ 1.47 \\
+Penobscot & DBSCAN & 0.054 $\pm$ 0.097 & 87.8 $\pm$ 1.6 & 10.66 $\pm$ 0.40 \\
+Penobscot & PCA+K-Means & 0.985 $\pm$ 0.007 & 0.9 $\pm$ 0.2 & 0.20 $\pm$ 0.01 \\
+Penobscot & AE+K-Means & 0.288 $\pm$ 0.059 & 220.3 $\pm$ 28.3 & 0.59 $\pm$ 0.15 \\
+Penobscot & CAE+K-Means & 0.229 $\pm$ 0.065 & 1113.3 $\pm$ 412.2 & 1.40 $\pm$ 0.30 \\
+Penobscot & VAE+GMM & 0.229 $\pm$ 0.069 & 214.5 $\pm$ 24.4 & 0.69 $\pm$ 0.17 \\
+Penobscot & IDEC & 0.205 $\pm$ 0.084 & 1051.8 $\pm$ 206.5 & 1.52 $\pm$ 0.27 \\
+\midrule
+Volve & K-Means & 0.989 $\pm$ 0.003 & 1.1 $\pm$ 0.6 & 0.06 $\pm$ 0.01 \\
+Volve & GMM & \textbf{0.998 $\pm$ 0.001} & 11.4 $\pm$ 2.3 & 0.12 $\pm$ 0.01 \\
+Volve & FCM & 0.914 $\pm$ 0.024 & 6.4 $\pm$ 1.3 & 0.11 $\pm$ 0.04 \\
+Volve & SOM & 0.294 $\pm$ 0.017 & 2.4 $\pm$ 0.7 & 0.10 $\pm$ 0.04 \\
+Volve & Ward-HC & 0.292 $\pm$ 0.035 & 2.0 $\pm$ 0.9 & 4.54 $\pm$ 1.76 \\
+Volve & DBSCAN & 0.023 $\pm$ 0.069 & 86.2 $\pm$ 1.1 & 9.05 $\pm$ 0.48 \\
+Volve & PCA+K-Means & 0.986 $\pm$ 0.008 & 0.6 $\pm$ 0.1 & 0.19 $\pm$ 0.02 \\
+Volve & AE+K-Means & 0.476 $\pm$ 0.036 & 236.3 $\pm$ 54.7 & 0.54 $\pm$ 0.20 \\
+Volve & CAE+K-Means & 0.650 $\pm$ 0.058 & 837.7 $\pm$ 271.3 & 1.21 $\pm$ 0.36 \\
+Volve & VAE+GMM & 0.592 $\pm$ 0.055 & 190.1 $\pm$ 40.7 & 0.67 $\pm$ 0.28 \\
+Volve & IDEC & 0.596 $\pm$ 0.055 & 1309.5 $\pm$ 416.4 & 1.59 $\pm$ 0.78 \\
+\bottomrule
+\end{tabular}
+\end{table}

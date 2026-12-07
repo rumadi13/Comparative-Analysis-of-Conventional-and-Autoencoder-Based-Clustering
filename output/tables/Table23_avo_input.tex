@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\caption{Volve: clustering with angle (AVO) information from the near / mid / far PSDM stacks compared with the post-stack input of the main comparison (same voxels, methods and seeds).}
+\label{tab:Table23_avo_input}
+\small
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Input} & \textbf{Algorithm} & \textbf{n} & \textbf{Oracle F1} & \textbf{Rule F1} & \textbf{ARI (3 classes)} & \textbf{$\Delta$ oracle F1 vs reference input [95 \% CI]} & \textbf{Verdict} & \textbf{$\Delta$ vs all-HC, well bootstrap [95 \% CI]} & \textbf{P($\Delta$ > 0)} \\
+\midrule
+Post-stack attributes (11) & K-Means & 5 & 0.480 $\pm$ 0.001 & 0.047 & 0.029 & (reference) &  & -0.020 [-0.095, +0.131] & 0.52 \\
+Post-stack attributes (11) & GMM & 5 & 0.518 $\pm$ 0.001 & 0.081 & 0.027 & (reference) &  & +0.018 [-0.059, +0.109] & 0.66 \\
+Post-stack attributes (11) & Ward-HC & 5 & 0.506 $\pm$ 0.034 & 0.051 & 0.029 & (reference) &  & +0.006 [-0.061, +0.121] & 0.67 \\
+Post-stack + AVO (15) & K-Means & 5 & 0.544 $\pm$ 0.000 & 0.008 & 0.022 & +0.064 [+0.063, +0.066] & higher & +0.044 [-0.032, +0.155] & 0.87 \\
+Post-stack + AVO (15) & GMM & 5 & 0.485 $\pm$ 0.026 & 0.031 & 0.024 & -0.033 [-0.065, -0.001] & lower & -0.015 [-0.073, +0.114] & 0.59 \\
+Post-stack + AVO (15) & Ward-HC & 5 & 0.556 $\pm$ 0.021 & 0.005 & 0.018 & +0.051 [+0.009, +0.093] & higher & +0.056 [-0.003, +0.131] & 0.97 \\
+AVO only (4) & K-Means & 5 & 0.578 $\pm$ 0.000 & 0.004 & 0.004 & +0.099 [+0.098, +0.100] & higher & +0.078 [+0.026, +0.134] & 1.00 \\
+AVO only (4) & GMM & 5 & 0.550 $\pm$ 0.001 & 0.016 & 0.010 & +0.032 [+0.031, +0.033] & higher & +0.050 [-0.037, +0.155] & 0.84 \\
+AVO only (4) & Ward-HC & 5 & 0.562 $\pm$ 0.010 & 0.004 & -0.000 & +0.057 [+0.005, +0.108] & higher & +0.062 [+0.015, +0.118] & 1.00 \\
+AE on post-stack + AVO & K-Means & 5 & 0.548 $\pm$ 0.021 & 0.020 & 0.023 & +0.068 [+0.042, +0.095] & higher & +0.048 [-0.019, +0.140] & 0.92 \\
+AE on post-stack + AVO & GMM & 5 & 0.528 $\pm$ 0.019 & 0.061 & 0.016 & +0.011 [-0.012, +0.033] & equivalent ($\pm$0.05) & +0.028 [-0.031, +0.099] & 0.82 \\
+AE on post-stack + AVO & Ward-HC & 5 & 0.529 $\pm$ 0.019 & 0.007 & 0.023 & +0.024 [-0.029, +0.076] & inconclusive & +0.029 [-0.022, +0.135] & 0.89 \\
+Post-stack windows & AE+K-Means & 5 & 0.504 $\pm$ 0.034 & 0.071 & 0.010 & (reference) &  & +0.004 [-0.052, +0.099] & 0.66 \\
+Post-stack windows & CAE+K-Means & 5 & 0.545 $\pm$ 0.016 & 0.024 & 0.000 & (reference) &  & +0.045 [-0.010, +0.106] & 0.94 \\
+Angle-stack windows & AE+K-Means & 5 & 0.505 $\pm$ 0.010 & 0.066 & -0.016 & +0.002 [-0.033, +0.036] & equivalent ($\pm$0.05) & +0.005 [-0.044, +0.084] & 0.65 \\
+Angle-stack windows & CAE+K-Means & 5 & 0.512 $\pm$ 0.013 & 0.047 & -0.024 & -0.033 [-0.068, +0.002] & inconclusive & +0.012 [-0.036, +0.096] & 0.75 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize{AVO attributes: two-term Shuey fit R($\theta$) = A + B sin$^2$$\theta$ over the three stacks (near 3--17.67$^\circ$, mid 17.67--32.34$^\circ$, far 32.34--47$^\circ$; stacks normalised with the common RMS), intercept A, gradient B, A$\cdot$B and envelope(far) -- envelope(near). Reference input for $\Delta$: post-stack attributes (point inputs) or the post-stack windows of the main comparison (window autoencoders); paired over seeds, t interval; verdict with the equivalence margin $\pm$0.05. The seed interval ignores that the voxels of one well are dependent (deterministic algorithms give near-zero widths); the well-bootstrap columns resample the wells as in Table 21 (same replicates). All-HC prevalence baseline 0.500.}
+\end{table}

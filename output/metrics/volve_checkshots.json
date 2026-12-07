@@ -1,0 +1,35 @@
+{
+  "file": "volve dataset/Well logs/08.VSP_VELOCITY.zip",
+  "checkshot_wellbores": [
+    "15/9-19A",
+    "15/9-19BT2",
+    "15/9-F-11T2",
+    "15/9-F-15A"
+  ],
+  "cpi_wells_with_checkshot": [
+    "15/9-19A",
+    "15/9-19BT2",
+    "15/9-F-11T2",
+    "15/9-F-15A"
+  ],
+  "field_gradient_ms_per_m": 0.5529040580015143,
+  "checkshot_gradient_ms_per_m": {
+    "15/9-19A": 0.5489075531710461,
+    "15/9-19BT2": 0.5619802060499415,
+    "15/9-F-11T2": 0.5615672229739281,
+    "15/9-F-15A": 0.49964565262005767
+  },
+  "lateral_tvd_m": 3000.0,
+  "twt_at_lateral_tvd_ms": {
+    "15/9-19A": 2639.177483392722,
+    "15/9-19BT2": 2655.898241568429,
+    "15/9-F-11T2": 2637.6676438986956,
+    "15/9-F-15A": 2623.025
+  },
+  "twt_spread_at_lateral_tvd_ms": 32.873241568428966,
+  "cpi_samples": 14533,
+  "cpi_median_abs_ms_max": 2.3077112176681567,
+  "cpi_max_abs_ms": 5.5489841304365655,
+  "cpi_same_time_sample_frac": 0.5413197550402532,
+  "cpi_frac_abs_ge_one_sample": 0.13809949769490124
+}

@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Pooled tests over datasets (supplementary): Friedman test with Nemenyi post-hoc, and paired Wilcoxon test of best autoencoder vs best conventional method per block.}
+\label{tab:Table7a_statistical_tests}
+\small
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Test} & \textbf{Blocks (dataset $\times$ seed)} & \textbf{Methods} & \textbf{Friedman $\chi^2$} & \textbf{p-value} & \textbf{Nemenyi CD ($\alpha$=0.05)} & \textbf{Best-AE vs best-conventional (Wilcoxon p)} & \textbf{Median difference (AE -- conv.)} \\
+\midrule
+Silhouette (attribute space) & 15 & 10 & 107.80 & 4.12e-19 & 3.50 & 6.1e-05 & -0.136 \\
+HC detection (F3 F1, Volve oracle F1) & 10 & 10 & 16.10 & 0.0648 & 4.28 & 0.0645 & 0.019 \\
+Silhouette (own representation) & 15 & 10 & 118.99 & 2.16e-21 & 3.50 & 6.1e-05 & 0.697 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize{Blocks are dataset $\times$ seed; seeds of one survey are repeated runs, not independent surveys, and the detection test pools two different metrics, so these p-values overstate the evidence. The per-dataset analysis (Table 18) and the effect sizes (Table 19) are the primary results. Left out of the rankings: DBSCAN (degenerate partitions).}
+\end{table}

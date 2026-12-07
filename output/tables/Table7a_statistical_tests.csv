@@ -1,0 +1,4 @@
+Test,Blocks (dataset × seed),Methods,Friedman χ²,p-value,Nemenyi CD (α=0.05),Best-AE vs best-conventional (Wilcoxon p),Median difference (AE − conv.)
+Silhouette (attribute space),15,10,107.80,4.12e-19,3.50,6.1e-05,-0.136
+"HC detection (F3 F1, Volve oracle F1)",10,10,16.10,0.0648,4.28,0.0645,0.019
+Silhouette (own representation),15,10,118.99,2.16e-21,3.50,6.1e-05,0.697

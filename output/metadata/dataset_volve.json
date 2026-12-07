@@ -1,0 +1,756 @@
+{
+  "format": "SEG-Y (format code 1), mean of 3 PSDM angle stacks (PP time)",
+  "ntraces_file": 232925,
+  "samples_file": 1126,
+  "dt_file_ms": 4.0,
+  "dead_trace_fraction": 0.0,
+  "source_path": [
+    "Seismic\\ST0202R08_PZ_PSDM_NEAR_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy",
+    "Seismic\\ST0202R08_PZ_PSDM_MID_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy",
+    "Seismic\\ST0202R08_PZ_PSDM_FAR_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy"
+  ],
+  "stacks": [
+    "ST0202R08_PZ_PSDM_NEAR_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy",
+    "ST0202R08_PZ_PSDM_MID_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy",
+    "ST0202R08_PZ_PSDM_FAR_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy"
+  ],
+  "data_root": "<data_root>/volve dataset",
+  "survey_name": "Volve ST0202",
+  "crs": "ED50 / UTM zone 31N",
+  "bin_size_m": [
+    12.500019069301914,
+    12.500000603538833
+  ],
+  "roi": {
+    "il": [
+      10010,
+      10260
+    ],
+    "xl": [
+      2110,
+      2350
+    ],
+    "t": [
+      2.4,
+      2.9
+    ]
+  },
+  "survey_inl_range": [
+    9985,
+    10369,
+    1
+  ],
+  "survey_crl_range": [
+    1932,
+    2536,
+    1
+  ],
+  "survey_notes": "C 1 CLIENT=STATOIL,      PROCESSED BY=WESTERNGECO                               \nC 2 LINE ST0202D04-9985                                                         \nC 3 SURVEY:ST0202 ,   AREA: VOLVE 15/9                                          \nC 4 DATAFORMAT: SEG-Y,     DATE:02012008                                        \nC 5 DATATYPE: FINAL PZ PSDM STACK NEAR OFFSET IN PP TIME                        \nC 6 DATA SHOT BY/VESSEL:GECO ANGLER,  CABLE LENGTH:6000 M  NO OF GROUPS: 240x4  \nC 7 NO OF CABLES 2,      SOURCE:2,  POP INTERVAL 25.0 M (FLIP-FLOP)             \nC 8 RCV LINE SPACING: 400 M,    SRC LINE SPACING: 100 M, RECORD LENGTH: 10.2 S  \nC 9 GEODETIC DATUM: ED-50,      SPHEROID: INTERNAT., PROJECTION: UTM            \nC10 CENTR. MERID.: 03,          UTM ZONE: 31 N, FALSE EASTING: 500000           \nC11 FIRST SAMPLE= 0,            LAST SAMPLE= 4500, SAMPLE INTERVAL= 4MS         \nC12 DIST. BETWEEN INLINES=12.5M, XLINES=12.5M BIN SIZE (I x X):12.5M x 12.5M    \nC13 INLINE DIRECTION (GRID): 284.0000000 DEGREES (CLOCKWISE FROM NORTH);        \nC14 X-LINE DIRECTION (GRID): 014.0000000 DEGREES (CLOCKWISE FROM NORTH);        \nC15 ORIGO(1.1) UTMX:431955.70E;    UTMY:6348582.15N  ;                          \nC16 DATA RANGE INLINES=9985-10369, X-LINES=1932-2536                            \nC17 CORNER1:3D INLINE  9985, 3D XLINE 1932, UTM-X 438727.0, UTM-Y 6475514.4     \nC18 CORNER2:3D INLINE  9985, 3D XLINE 2536, UTM-X 431401.3, UTM-Y 6477341.0     \nC19 CORNER3:3D INLINE 10369, 3D XLINE 2536, UTM-X 432562.5, UTM-Y 6481998.4     \nC20 CORNER4:3D INLINE 10369, 3D XLINE 1932, UTM-X 439888.3, UTM-Y 6480171.9     \nC21 LIVE DATA POLYGON: (9985,1932);(9985,2536);(10369,2536);(10369,1932);       \nC22 NAVIGATION SOURCE: P1/90 UKOOA BIN CENTER CELL GRID,                        \nC23 PROCESSING SEQUENCE:                                                        \nC24 1) REFORMAT 2) NAVIGATION MERGE 3) TRACE EDITING 4) DESIGNATURE/ZEROPHASE   \nC25 5) TIDAL STATICS 6) RESAMPLE 4MS 7) SWATT 8) HCF 82H",
+  "volve_mode": "segy",
+  "class_names": {
+    "0": "Non-reservoir",
+    "1": "Water-bearing reservoir",
+    "2": "HC-bearing reservoir"
+  },
+  "key": "volve",
+  "label": "Volve (Central North Sea)",
+  "kind": "3d",
+  "shape": [
+    251,
+    241,
+    176
+  ],
+  "dt_ms": 4.0000000000000036,
+  "t_range_s": [
+    2.3,
+    3.0
+  ],
+  "analysis_t_s": [
+    2.4,
+    2.9
+  ],
+  "il_range": [
+    10010,
+    10260
+  ],
+  "xl_range": [
+    2110,
+    2350
+  ],
+  "valid_fraction": 0.7159090909090909,
+  "set_sizes": {
+    "train": 60000,
+    "eval": 20000,
+    "inline_10150": 30366,
+    "crossline_2270": 31626,
+    "tslice_2580": 60491,
+    "horizon": 60491,
+    "wellpath": 1260
+  },
+  "reference_type": "well_logs",
+  "horizons": [
+    "BCU",
+    "Top Hugin",
+    "Base Hugin"
+  ],
+  "wells": [
+    {
+      "name": "15/9-19A",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-19 A/CPI/15_9-19_A_CPI.las",
+      "positioning": "survey",
+      "md_range_cpi": [
+        3666.5916,
+        4124.8584
+      ],
+      "md_range_used": [
+        3668.4204,
+        3964.9146
+      ],
+      "n_voxels": 49,
+      "n_by_class": {
+        "Non-reservoir": 27,
+        "Water-bearing reservoir": 7,
+        "HC-bearing reservoir": 15
+      },
+      "extrapolated_voxel_frac": 0.0,
+      "il_range": [
+        10179.06852633943,
+        10188.973938634548
+      ],
+      "xl_range": [
+        2189.1576237434297,
+        2192.41317893719
+      ],
+      "twt_range_ms": [
+        2555.6066820968153,
+        2714.9114087698504
+      ]
+    },
+    {
+      "name": "15/9-19BT2",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-19 BT2/CPI/15_9-19_BT2_CPI.las",
+      "positioning": "survey",
+      "md_range_cpi": [
+        3768.09,
+        4249.8264
+      ],
+      "md_range_used": [
+        3769.0044000000003,
+        4208.983200000001
+      ],
+      "n_voxels": 71,
+      "n_by_class": {
+        "Non-reservoir": 47,
+        "Water-bearing reservoir": 24,
+        "HC-bearing reservoir": 0
+      },
+      "extrapolated_voxel_frac": 0.0,
+      "il_range": [
+        10092.063093596533,
+        10104.895367589006
+      ],
+      "xl_range": [
+        2146.6613580749154,
+        2156.7024644321555
+      ],
+      "twt_range_ms": [
+        2588.8158420059835,
+        2822.1805128243072
+      ]
+    },
+    {
+      "name": "15/9-19SR",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-19 SR/CPI/15_9-19_SR_CPI.las",
+      "positioning": "survey",
+      "md_range_cpi": [
+        3549.7008,
+        4618.3296
+      ],
+      "md_range_used": [
+        4305.3762,
+        4588.06291
+      ],
+      "n_voxels": 42,
+      "n_by_class": {
+        "Non-reservoir": 10,
+        "Water-bearing reservoir": 28,
+        "HC-bearing reservoir": 4
+      },
+      "extrapolated_voxel_frac": 0.047619047619047616,
+      "il_range": [
+        10128.834846724685,
+        10133.395620222169
+      ],
+      "xl_range": [
+        2296.1034895809285,
+        2310.2924550621046
+      ],
+      "twt_range_ms": [
+        2548.697215160095,
+        2664.784156039493
+      ]
+    },
+    {
+      "name": "15/9-F-1",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-1/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        3271.0,
+        3631.9
+      ],
+      "md_range_used": [
+        3320.25,
+        3602.2999999999997
+      ],
+      "n_voxels": 49,
+      "n_by_class": {
+        "Non-reservoir": 29,
+        "Water-bearing reservoir": 20,
+        "HC-bearing reservoir": 0
+      },
+      "extrapolated_voxel_frac": 0.32653061224489793,
+      "il_range": [
+        10215.22093078788,
+        10218.189091722421
+      ],
+      "xl_range": [
+        2293.9635400328198,
+        2302.8347710602625
+      ],
+      "twt_range_ms": [
+        2641.4327761194027,
+        2798.3340844802206
+      ]
+    },
+    {
+      "name": "15/9-F-11A",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-11 A/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        3575.0,
+        3761.8
+      ],
+      "md_range_used": [
+        3576.8,
+        3732.930882352941
+      ],
+      "n_voxels": 27,
+      "n_by_class": {
+        "Non-reservoir": 8,
+        "Water-bearing reservoir": 0,
+        "HC-bearing reservoir": 19
+      },
+      "extrapolated_voxel_frac": 0.8518518518518519,
+      "il_range": [
+        10202.32814206202,
+        10209.869599447962
+      ],
+      "xl_range": [
+        2267.5689940778843,
+        2271.0506709855827
+      ],
+      "twt_range_ms": [
+        2582.9862796832076,
+        2654.067221923371
+      ]
+    },
+    {
+      "name": "15/9-F-11B",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-11 B/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        3351.6,
+        4759.2
+      ],
+      "md_range_used": [
+        3355.2000000000003,
+        4740.95
+      ],
+      "n_voxels": 179,
+      "n_by_class": {
+        "Non-reservoir": 46,
+        "Water-bearing reservoir": 14,
+        "HC-bearing reservoir": 119
+      },
+      "extrapolated_voxel_frac": 0.2346368715083799,
+      "il_range": [
+        10147.315672611257,
+        10166.080273521606
+      ],
+      "xl_range": [
+        2157.6820319733683,
+        2255.026691964146
+      ],
+      "twt_range_ms": [
+        2507.0830616831763,
+        2757.3952799810804
+      ]
+    },
+    {
+      "name": "15/9-F-11T2",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-11 T2/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        4334.7,
+        4561.7
+      ],
+      "md_range_used": [
+        4336.3,
+        4534.5
+      ],
+      "n_voxels": 31,
+      "n_by_class": {
+        "Non-reservoir": 18,
+        "Water-bearing reservoir": 12,
+        "HC-bearing reservoir": 1
+      },
+      "extrapolated_voxel_frac": 0.1935483870967742,
+      "il_range": [
+        10214.291022581652,
+        10216.503122282591
+      ],
+      "xl_range": [
+        2201.757104652329,
+        2205.0638936309847
+      ],
+      "twt_range_ms": [
+        2724.1384633529906,
+        2827.772540259004
+      ]
+    },
+    {
+      "name": "15/9-F-12",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-12/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        3102.102,
+        3505.8096
+      ],
+      "md_range_used": [
+        3103.5498,
+        3503.1426
+      ],
+      "n_voxels": 56,
+      "n_by_class": {
+        "Non-reservoir": 23,
+        "Water-bearing reservoir": 15,
+        "HC-bearing reservoir": 18
+      },
+      "extrapolated_voxel_frac": 0.39285714285714285,
+      "il_range": [
+        10127.734284759503,
+        10128.59980167126
+      ],
+      "xl_range": [
+        2248.2105845961864,
+        2274.0469103224996
+      ],
+      "twt_range_ms": [
+        2508.986160907475,
+        2647.863669683454
+      ]
+    },
+    {
+      "name": "15/9-F-15",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-15/WLC_PETRO_COMPUTED_OUTPUT_1.DLIS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        2588.9712,
+        4089.9588000000003
+      ],
+      "md_range_used": [
+        2984.9730750000003,
+        3784.9302000000002
+      ],
+      "n_voxels": 100,
+      "n_by_class": {
+        "Non-reservoir": 85,
+        "Water-bearing reservoir": 15,
+        "HC-bearing reservoir": 0
+      },
+      "extrapolated_voxel_frac": 0.0,
+      "il_range": [
+        10009.506917065988,
+        10067.437009193827
+      ],
+      "xl_range": [
+        2303.1749579351576,
+        2311.382911357151
+      ],
+      "twt_range_ms": [
+        2398.018950176015,
+        2565.384462815752
+      ]
+    },
+    {
+      "name": "15/9-F-15A",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-15 A/WLC_PETRO_COMPUTED_OUTPUT_1.DLIS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        2608.6308000000004,
+        4095.4452
+      ],
+      "md_range_used": [
+        2818.9428000000003,
+        3856.5582000000004
+      ],
+      "n_voxels": 121,
+      "n_by_class": {
+        "Non-reservoir": 87,
+        "Water-bearing reservoir": 34,
+        "HC-bearing reservoir": 0
+      },
+      "extrapolated_voxel_frac": 0.0,
+      "il_range": [
+        10080.91342945737,
+        10092.411111800695
+      ],
+      "xl_range": [
+        2278.9774933839967,
+        2350.492504508861
+      ],
+      "twt_range_ms": [
+        2398.006177045819,
+        2614.053240841683
+      ]
+    },
+    {
+      "name": "15/9-F-15B",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-15 B/WLC_PETRO_COMPUTED_OUTPUT_1.DLIS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        3277.362,
+        3507.9432
+      ],
+      "md_range_used": [
+        3279.9528000000005,
+        3478.9872
+      ],
+      "n_voxels": 27,
+      "n_by_class": {
+        "Non-reservoir": 16,
+        "Water-bearing reservoir": 10,
+        "HC-bearing reservoir": 1
+      },
+      "extrapolated_voxel_frac": 0.5185185185185185,
+      "il_range": [
+        10081.68111518126,
+        10082.390416239778
+      ],
+      "xl_range": [
+        2306.927973385488,
+        2319.330347807539
+      ],
+      "twt_range_ms": [
+        2524.5282999539268,
+        2593.853594061406
+      ]
+    },
+    {
+      "name": "15/9-F-15C",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-15 C/WLC_PETRO_COMPUTED_OUTPUT_1.DLIS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        2788.92,
+        3231.9468
+      ],
+      "md_range_used": [
+        2912.63832,
+        3214.7256
+      ],
+      "n_voxels": 42,
+      "n_by_class": {
+        "Non-reservoir": 28,
+        "Water-bearing reservoir": 7,
+        "HC-bearing reservoir": 7
+      },
+      "extrapolated_voxel_frac": 0.19047619047619047,
+      "il_range": [
+        10090.657319687032,
+        10094.130961709343
+      ],
+      "xl_range": [
+        2275.4826155389246,
+        2282.4106882008577
+      ],
+      "twt_range_ms": [
+        2464.402273789909,
+        2605.9774632963145
+      ]
+    },
+    {
+      "name": "15/9-F-15D",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-15 D/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        3465.0,
+        4684.7
+      ],
+      "md_range_used": [
+        3468.8999999999996,
+        4657.25
+      ],
+      "n_voxels": 143,
+      "n_by_class": {
+        "Non-reservoir": 38,
+        "Water-bearing reservoir": 5,
+        "HC-bearing reservoir": 100
+      },
+      "extrapolated_voxel_frac": 0.07692307692307693,
+      "il_range": [
+        10193.460672132576,
+        10199.936356185719
+      ],
+      "xl_range": [
+        2157.2983844634514,
+        2249.0880607116533
+      ],
+      "twt_range_ms": [
+        2538.3042189689186,
+        2743.5660100174387
+      ]
+    },
+    {
+      "name": "15/9-F-1A",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-1 A/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        3358.0,
+        3681.9
+      ],
+      "md_range_used": [
+        3432.65,
+        3654.65
+      ],
+      "n_voxels": 32,
+      "n_by_class": {
+        "Non-reservoir": 15,
+        "Water-bearing reservoir": 17,
+        "HC-bearing reservoir": 0
+      },
+      "extrapolated_voxel_frac": 0.25,
+      "il_range": [
+        10211.070814444769,
+        10211.171635912531
+      ],
+      "xl_range": [
+        2307.1372344117694,
+        2319.8099012315106
+      ],
+      "twt_range_ms": [
+        2675.032033939006,
+        2761.656403651743
+      ]
+    },
+    {
+      "name": "15/9-F-1B",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-1 B/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        3204.0,
+        3464.9
+      ],
+      "md_range_used": [
+        3230.25,
+        3438.95
+      ],
+      "n_voxels": 34,
+      "n_by_class": {
+        "Non-reservoir": 9,
+        "Water-bearing reservoir": 16,
+        "HC-bearing reservoir": 9
+      },
+      "extrapolated_voxel_frac": 0.8823529411764706,
+      "il_range": [
+        10212.9890544514,
+        10214.636838827118
+      ],
+      "xl_range": [
+        2259.42490902964,
+        2260.6420170263405
+      ],
+      "twt_range_ms": [
+        2620.72764141853,
+        2738.987013495939
+      ]
+    },
+    {
+      "name": "15/9-F-1C",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-1 C/WLC_PETRO_COMPUTED_OUTPUT_1.LAS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        3205.0,
+        4093.8
+      ],
+      "md_range_used": [
+        3224.8,
+        4066.2
+      ],
+      "n_voxels": 116,
+      "n_by_class": {
+        "Non-reservoir": 25,
+        "Water-bearing reservoir": 21,
+        "HC-bearing reservoir": 70
+      },
+      "extrapolated_voxel_frac": 0.07758620689655173,
+      "il_range": [
+        10177.1230936591,
+        10231.879312932604
+      ],
+      "xl_range": [
+        2254.3767601740974,
+        2287.8420770293724
+      ],
+      "twt_range_ms": [
+        2557.6235040243364,
+        2719.3614673124953
+      ]
+    },
+    {
+      "name": "15/9-F-4",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-4/WLC_PETRO_COMPUTED_OUTPUT_1.DLIS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        200.2536,
+        3525.9264000000003
+      ],
+      "md_range_used": [
+        3103.7784,
+        3494.2272000000007
+      ],
+      "n_voxels": 57,
+      "n_by_class": {
+        "Non-reservoir": 29,
+        "Water-bearing reservoir": 4,
+        "HC-bearing reservoir": 24
+      },
+      "extrapolated_voxel_frac": 0.17543859649122806,
+      "il_range": [
+        10094.398384818593,
+        10118.547488287935
+      ],
+      "xl_range": [
+        2211.4311954528525,
+        2212.625561425687
+      ],
+      "twt_range_ms": [
+        2543.36752927702,
+        2703.3668089372945
+      ]
+    },
+    {
+      "name": "15/9-F-5",
+      "source": "05.PETROPHYSICAL INTERPRETATION/15_9-F-5/WLC_PETRO_COMPUTED_OUTPUT_1.DLIS",
+      "positioning": "survey",
+      "md_range_cpi": [
+        421.2336,
+        3792.1692000000003
+      ],
+      "md_range_used": [
+        3253.6638000000003,
+        3776.5482
+      ],
+      "n_voxels": 84,
+      "n_by_class": {
+        "Non-reservoir": 43,
+        "Water-bearing reservoir": 8,
+        "HC-bearing reservoir": 33
+      },
+      "extrapolated_voxel_frac": 0.11904761904761904,
+      "il_range": [
+        10157.15692988785,
+        10186.703617030116
+      ],
+      "xl_range": [
+        2174.215577003606,
+        2179.640155719929
+      ],
+      "twt_range_ms": [
+        2537.4887511340203,
+        2768.9991370909274
+      ]
+    }
+  ],
+  "n_reference_voxels": 1260,
+  "reference_class_counts": {
+    "Non-reservoir": 583,
+    "Water-bearing reservoir": 257,
+    "HC-bearing reservoir": 420
+  },
+  "cpi_cutoffs": {
+    "vsh_cut": 0.5,
+    "phi_cut": 0.08,
+    "sw_cut": 0.6
+  },
+  "twt_gradient_ms_per_m": 0.5529040580015143,
+  "cpi_wells_found": [
+    "15/9-19A",
+    "15/9-19BT2",
+    "15/9-19SR",
+    "15/9-F-1",
+    "15/9-F-10",
+    "15/9-F-11A",
+    "15/9-F-11B",
+    "15/9-F-11T2",
+    "15/9-F-12",
+    "15/9-F-15",
+    "15/9-F-15A",
+    "15/9-F-15B",
+    "15/9-F-15C",
+    "15/9-F-15D",
+    "15/9-F-1A",
+    "15/9-F-1B",
+    "15/9-F-1C",
+    "15/9-F-4",
+    "15/9-F-5"
+  ],
+  "picks_file": "<data_root>/volve dataset/metadata/Volve_well_picks.csv",
+  "class_attribute_means": {
+    "Non-reservoir": {
+      "n": 583,
+      "dhi_score": 0.16533580422401428,
+      "amplitude": -0.07078586518764496,
+      "envelope": 1.4480507373809814,
+      "cos_phase": -0.03487461060285568,
+      "inst_freq": 24.89403533935547,
+      "inst_bandwidth": 8.242241859436035,
+      "rms_amplitude": 1.0658222436904907,
+      "sweetness": 0.2952050566673279,
+      "rel_ai": -0.0007612812332808971,
+      "spec_low": 0.5522773861885071,
+      "spec_high": 0.7825587391853333,
+      "spec_ratio": -0.16447414457798004
+    },
+    "Water-bearing reservoir": {
+      "n": 257,
+      "dhi_score": -0.18855315446853638,
+      "amplitude": 0.22550377249717712,
+      "envelope": 1.0154857635498047,
+      "cos_phase": 0.1605086773633957,
+      "inst_freq": 23.415510177612305,
+      "inst_bandwidth": 7.830171585083008,
+      "rms_amplitude": 0.7497864961624146,
+      "sweetness": 0.21302053332328796,
+      "rel_ai": -0.00027685213717631996,
+      "spec_low": 0.4253714680671692,
+      "spec_high": 0.5394695997238159,
+      "spec_ratio": -0.11928234994411469
+    },
+    "HC-bearing reservoir": {
+      "n": 420,
+      "dhi_score": -0.4258604049682617,
+      "amplitude": -0.2375623732805252,
+      "envelope": 0.7551372051239014,
+      "cos_phase": -0.2925579249858856,
+      "inst_freq": 22.47614860534668,
+      "inst_bandwidth": 10.517547607421875,
+      "rms_amplitude": 0.5816271901130676,
+      "sweetness": 0.16218025982379913,
+      "rel_ai": 0.0011971482308581471,
+      "spec_low": 0.4428459107875824,
+      "spec_high": 0.421257346868515,
+      "spec_ratio": -0.0028970628045499325
+    }
+  },
+  "trajectory": "surveys"
+}

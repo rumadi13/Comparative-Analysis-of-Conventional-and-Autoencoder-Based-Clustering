@@ -1,0 +1,270 @@
+# =============================================================================
+# Comparative Analysis of Conventional and Autoencoder-Based Clustering for
+# Unsupervised Hydrocarbon Identification from Seismic Data
+# -- full ("paper") configuration --
+# Override any value from the CLI:  --set project.seeds=[0,1] --set methods.dec.enabled=false
+# Override the data location:       --data-root "D:/data"  or env HCCLUST_DATA_ROOT
+# =============================================================================
+project:
+  title: "Comparative Analysis of Conventional and Autoencoder-Based Clustering for Unsupervised Hydrocarbon Identification from Seismic Data"
+  data_root: data                 # F3_Demo_2023.zip, Penobscot.zip, "volve dataset/" (or HCCLUST_DATA_ROOT)
+  output_dir: output
+  cache_dir: cache
+  seeds: [0, 1, 2, 3, 4]          # independent runs -> mean ± std, stability, statistics
+  sampling_seed: 12345            # fixed voxel sampling (identical inputs for all methods)
+  n_clusters: 6                   # common k for all methods (see k_analysis)
+  n_threads: 12
+  progress: true
+
+# ----------------------------------------------------------------------------- data
+datasets:
+  f3:
+    enabled: true
+    label: "F3 (Dutch North Sea)"
+    format: segy
+    path: F3_Demo_2023/Rawdata/Seismic_data.sgy
+    survey: F3_Demo_2023/.survey
+    roi: {il: [100, 350], xl: [850, 1250], t: [0.36, 0.84]}   # seconds TWT
+    pad_t: 0.10                                                # extra samples for filters
+    reference:
+      type: polygon_window
+      name: "Shallow gas bright spot (interpreted outline)"
+      polygon: F3_Demo_2023/Locations/Shallow_Bright_Spot.pck
+      half_window_s: 0.024          # band ±24 ms around the interpreted bright-spot time
+      min_voxels: 2                 # trace flagged HC if >= 2 HC voxels inside the band
+      map_step: 2                   # trace decimation for map-level metrics
+    horizons:
+      FS8: F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-FS8.txt
+      Truncation: F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-Truncation.txt
+      Shallow: F3_Demo_2023/Rawdata/Surface_data/F3-Horizon-Shallow.txt
+    display: {inlines: [200], crosslines: [1040], time_slices: [0.54]}
+
+  penobscot:
+    enabled: true
+    label: "Penobscot (Scotian Shelf)"
+    format: cbvs
+    path: Penobscot/Seismics/1-PSTM_stack_agc.cbvs
+    survey: Penobscot/.survey
+    roi: {il: [1120, 1380], xl: [1000, 1260], t: [1.80, 2.80]}
+    pad_t: 0.10
+    reference:
+      type: wells
+      wells:
+        - {name: L-30, x: 734338.857, y: 4893837.870, expected: hc_shows, note: "1976, oil and gas shows"}
+        - {name: B-41, x: 731133.461, y: 4894307.877, expected: dry, note: "1977, dry hole"}
+    display: {inlines: [1177], crosslines: [1153], time_slices: [2.30], well_radius: 1}
+
+  volve:
+    enabled: true
+    label: "Volve (Central North Sea)"
+    builder: volve
+    mode: segy                    # segy: real 3D seismic (default); synthetic: well-log synthetic fallback
+    root: "volve dataset"         # Volve folder (relative to data_root, or absolute)
+    segy:
+      paths:                      # ST0202 PZ PSDM angle stacks in PP time, averaged (full-stack equivalent)
+        - Seismic/ST0202R08_PZ_PSDM_NEAR_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy
+        - Seismic/ST0202R08_PZ_PSDM_MID_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy
+        - Seismic/ST0202R08_PZ_PSDM_FAR_OFFSET_PP_TIME.MIG_FIN.POST_STACK.3D.JS-017534.segy
+      combine: mean
+      il_byte: 189
+      xl_byte: 193
+      crs: "ED50 / UTM zone 31N"
+      roi: {il: [10010, 10260], xl: [2110, 2350], t: [2.40, 2.90]}   # field centre, all CPI wells
+      pad_t: 0.10
+    wells:                        # reference: CPI petrophysics upscaled to voxels along well paths
+      cpi_zip: "Well logs/05.PETROPHYSICAL INTERPRETATION.zip"
+      # CPI with PHIF, SW, VSH: LAS, and DLIS (needs dlisio) for the 8 wells stored only as DLIS (F-4, F-5, F-10,
+      # F-14, F-15, F-15 A/B/C; F-14 has no PHIF/SW, F-10 lies outside the ROI). Changing it needs `volve_relabel`.
+      cpi_pattern: "(WLC_PETRO_COMPUTED_OUTPUT_1\\.(LAS|DLIS)|_CPI\\.las)$"
+      # well positions: definitive directional surveys (Well_technical_data, EDT export: MD, TVD, UTM E/N per
+      # station); TWT from the well's own picks as a time-depth relation in TVDSS. trajectory: picks = official
+      # picks interpolated in MD (wells without surveys). Changing it after a run: stage `volve_relabel` (no refits).
+      trajectory: surveys
+      surveys_zip: Well_technical_data/WellWellbore.zip
+      # picks (MD, TVDSS, TWT, Easting, Northing per formation top): the first existing file is used (relative to
+      # the Volve folder).
+      picks:
+        - metadata/Volve_well_picks.csv
+        - Volve_well_picks.csv
+        - "../../Volve/metadata/Volve_well_picks.csv"
+      max_extrapolation_md: 150   # m beyond the first/last survey station (picks: first/last pick)
+      min_samples: 10             # log samples (0.1-0.15 m) required per voxel
+      cutoffs: {vsh_cut: 0.50, phi_cut: 0.08, sw_cut: 0.60}
+    horizons_zip: Horizon/Horizons_TWT.zip
+    horizons:
+      BCU: Horizons_TWT/Other_Horizons/BCU+ST0202R08_PS_PSDM_FULL_PP+STAT+TIME.dat
+      Top Hugin: Horizons_TWT/Official_Horizons/Hugin_Fm_Top+ST10010ZC11_Near_190314+STAT+TIME.dat
+      Base Hugin: Horizons_TWT/Official_Horizons/Hugin_Fm_Base+ST10010ZC11_Near_190314+STAT+TIME.dat
+    display:
+      inlines: [10150]            # along the near-horizontal producer 15/9-F-11 B
+      crosslines: [2270]
+      time_slices: [2.58]
+      horizon_map: {name: Top Hugin, offset_s: 0.008}   # map 8 ms below the top reservoir
+      well_section_radius: 5      # well-path voxels within ±5 inlines are drawn on sections
+    synthetic:                    # only for mode: synthetic (well-log synthetic seismic instead of the 3-D cube)
+      las_glob: ../Volve/well_logs/LAS/*.LAS          # relative to data_root
+      picks: ../Volve/metadata/Volve_well_picks.csv
+      dt: 0.004
+      wavelet: {type: ricker, f_peak: 25.0, length_s: 0.128}
+      snr_db: 10                  # main experiment
+      n_realizations: 20          # independent noise realizations per well (half train, half eval)
+      pad_s: 0.15                 # constant-impedance padding above/below logged interval
+      petrophysics:
+        rho_ma: 2.65              # g/cc, quartz matrix
+        rho_fl: 1.00              # g/cc
+        rw: 0.07                  # ohm.m (assumed formation-water resistivity)
+        a: 1.0
+        m: 2.0
+        n: 2.0
+        vsh_cut: 0.50
+        phi_cut: 0.08
+        sw_cut: 0.60
+        reservoir_top_picks: ["Hugin Fm. VOLVE Top", "Hugin Fm. Top", "Heather Fm. Sand VOLVE Top"]
+        reservoir_base_picks: ["Smith Bank Fm. Top"]
+
+# ----------------------------------------------------------------------------- attributes
+attributes:
+  list: [amplitude, envelope, cos_phase, inst_freq, inst_bandwidth, rms_amplitude,
+         sweetness, rel_ai, spec_low, spec_high, spec_ratio]
+  smooth_s: 0.020
+  rms_window_s: 0.028
+  rel_ai_lowcut_s: 0.200
+  spec_low_hz: 12.0
+  spec_high_hz: 40.0
+  spec_sigma_frac: 0.25
+  sweetness_fmin_hz: 5.0
+  log_transform: [envelope, rms_amplitude, sweetness, spec_low, spec_high, inst_bandwidth]
+
+features:
+  n_train: 60000                  # voxels used to fit every method (same voxels for all)
+  n_eval: 20000                   # disjoint voxels for internal metrics and stability
+  window:                         # input of window-based methods (PCA+K-Means and AEs)
+    channels: [amplitude, envelope, inst_freq]
+    half_window_s: 0.048          # ±48 ms -> 25 samples at 4 ms
+
+# ----------------------------------------------------------------------------- methods
+methods:
+  kmeans:        {family: conventional, input: point, n_init: 10}
+  gmm:           {family: conventional, input: point, covariance_type: full, n_init: 3, max_fit: 60000}
+  fcm:           {family: conventional, input: point, m: 2.0, max_iter: 200, tol: 1.0e-5, max_fit: 30000}
+  som:           {family: conventional, input: point, grid: [10, 10], epochs: 25, sigma0: 5.0, sigma_end: 0.7, max_fit: 60000}
+  agglomerative: {family: conventional, input: point, linkage: ward, max_fit: 8000, knn: 15}
+  dbscan:        {family: conventional, input: point, max_fit: 10000, graph_neighbors: 150, n_eps: 30,
+                  eps_quantiles: [0.02, 0.995], knn: 15}      # eps (and min_samples in {2d, d, d/2}) tuned to k
+  pca_kmeans:    {family: conventional, input: window, n_components: 8, n_init: 10}
+  # autoencoders are trained to convergence: stop when the validation loss improves by < min_rel_delta
+  # (relative) for `patience` epochs; `epochs` is only a safety cap
+  ae_kmeans:     {family: autoencoder, input: window, latent_dim: 8, hidden: [128, 64],
+                  epochs: 300, batch_size: 512, lr: 1.0e-3, weight_decay: 1.0e-5, patience: 10,
+                  min_rel_delta: 1.0e-3, val_frac: 0.1}
+  cae_kmeans:    {family: autoencoder, input: window, latent_dim: 8, channels: [32, 64],
+                  epochs: 300, batch_size: 512, lr: 1.0e-3, weight_decay: 1.0e-5, patience: 10,
+                  min_rel_delta: 1.0e-3, val_frac: 0.1}
+  vae_gmm:       {family: autoencoder, input: window, latent_dim: 8, hidden: [128, 64], beta: 0.5,
+                  kl_warmup_epochs: 10, epochs: 300, batch_size: 512, lr: 1.0e-3, weight_decay: 1.0e-5,
+                  patience: 10, min_rel_delta: 1.0e-3, val_frac: 0.1}
+  dec:           {family: autoencoder, input: window, init_from: cae_kmeans, latent_dim: 8, channels: [32, 64],
+                  epochs: 300, batch_size: 512, lr: 1.0e-3, weight_decay: 1.0e-5, patience: 10,
+                  min_rel_delta: 1.0e-3, val_frac: 0.1,
+                  alpha: 1.0, gamma: 0.1, lr_dec: 5.0e-4, max_epochs_dec: 200, tol: 1.0e-3, n_init: 20}
+
+# ----------------------------------------------------------------------------- evaluation
+evaluation:
+  hc_rule:                        # label-free rule: HC-candidate = cluster with max mean DHI score
+    attributes: [envelope, sweetness]
+    weights: [1.0, 1.0]
+  silhouette_sample: 10000
+  ranking_exclude: [dbscan]       # degenerate partitions on two surveys: reported, but left out of rankings/tests
+
+statistics:                       # per-dataset analysis (primary) with effect sizes
+  confidence: 0.95                # t interval of paired differences over seeds
+  equivalence_margin: 0.05        # TOST margin (score units, e.g. F1): "equivalent" only inside ±margin
+  pairs: [[ae_kmeans, kmeans], [cae_kmeans, kmeans], [ae_kmeans, pca_kmeans], [vae_gmm, gmm],
+          [dec, cae_kmeans]]      # pre-specified: same algorithm or same encoder (no best-of-family selection)
+
+reporting:
+  appendix_datasets: [penobscot]  # AGC-only stack, two wells: own tables/figures named TableA*/FigA*
+
+k_analysis:                      # sensitivity to k (seed 0, models re-clustered)
+  enabled: true
+  k_values: [3, 4, 5, 6, 7, 8, 10]
+  methods: [kmeans, gmm, fcm, som, agglomerative, dbscan, pca_kmeans, ae_kmeans, cae_kmeans, vae_gmm]   # DEC excluded (re-refinement per k is costly)
+
+noise_sweep:                      # robustness: spectrally shaped random noise added to the real cubes
+  enabled: true
+  datasets: [volve, f3]           # F3: map-level bright-spot F1; Volve: CPI well-path labels
+  snr_db: [30, 20, 10, 5, 0]       # SNR of the added noise (signal RMS / noise RMS in the analysis window)
+  seeds: [0, 1, 2]
+  data_seed: 0
+
+latent_sensitivity:               # latent size of AE / CAE / VAE (dim 8 = main models, reused)
+  enabled: true
+  dims: [8, 16, 32]
+  methods: [ae_kmeans, cae_kmeans, vae_gmm]
+  extra_algorithms: [agglomerative]  # latent also clustered with Ward-HC (does AE x Ward hold at other sizes?)
+  max_epochs: 1000                # epoch cap of the 16/32-D trainings (main models: 300)
+
+convergence:                      # optional: outputs of an earlier run with a 60-epoch cap (relative to output_dir);
+  archive: archive/ae60           # when present, Table 14 compares them with this run (not distributed)
+
+attribute_ae:                     # AE on the same 11-D attribute vector as the conventional methods
+  enabled: true                   # (input fixed, only the representation changes); PCA to the same size = control
+  dims: [3, 5, 8]                 # strong bottleneck / about the 90 % linear-variance size / window-AE latent size
+  hidden: [64, 32]
+  algorithms: [kmeans, gmm, agglomerative]   # representative subset (SOM ~ Ward-HC, FCM fails)
+  train: {}                       # training settings of methods.ae_kmeans (same convergence criterion), overridable
+
+dhi_baseline:                     # no clustering: threshold the DHI score (or one attribute) directly
+  enabled: true
+  scores: [dhi, envelope, sweetness]
+  rules: [top_1_over_k, mean_plus_1sd, mean_plus_2sd, otsu, matched]
+  matched_method: kmeans          # "matched": same HC volume fraction as this method's HC cluster (per seed)
+  sweep_quantiles: {start: 0.50, stop: 0.995, n: 100}   # threshold sweep -> best threshold F1 (uses labels)
+
+f3_reference:                     # voxel-level 3-D score; uninterpreted bright anomalies outside the outline
+  enabled: true
+  zone_quantiles: [0.25, 0.1, 0.5]   # zone = outside traces at least as bright (band DHI) as this quantile of
+                                  # the traces inside the outline (first = primary; others = sensitivity)
+  min_zone_traces: 25             # patch size on the decimated map grid
+  baseline_rules: [matched, mean_plus_1sd]   # DHI-threshold baselines scored the same way
+  map_method: kmeans              # method shown on the detection map of the figure (seed 0)
+
+volve_wells:                      # well-position (mis-tie) sensitivity and block bootstrap over wells
+  enabled: true
+  time_shifts: [-2, -1, 1, 2]     # samples (4 ms)
+  lateral_shifts: [[1, 0], [-1, 0], [0, 1], [0, -1]]   # (inline, crossline) traces
+  n_bootstrap: 2000
+  bootstrap_seed: 0
+  checkshots_zip: "Well logs/08.VSP_VELOCITY.zip"   # checkshot / VSP time-depth check (Table 22; Volve root)
+
+avo:                              # extension: AVO input from the Volve near / mid / far PSDM stacks (Table 23)
+  enabled: true
+  dataset: volve
+  angle_ranges_deg: {near: [3.0, 17.67], mid: [17.67, 32.34], far: [32.34, 47.0]}   # SEG-Y EBCDIC header C29
+  algorithms: [kmeans, gmm, agglomerative]
+  ae_dim: 8                       # MLP autoencoder on the 15-D post-stack + AVO vector
+  ae_hidden: [64, 32]
+  window_methods: [ae_kmeans, cae_kmeans]   # also trained on near/mid/far waveform windows
+  oracle_quantiles: 99
+
+manifest:
+  hash_max_mb: 200                # SHA-256 for input files up to this size (larger: size, date, zip CRC-32)
+
+k_cross:                          # every method at every k for all seeds (k-analysis: seed 0 only)
+  enabled: true
+  k_values: [3, 4, 5, 6, 7, 8, 9, 10]
+  summary_k: [4, 10]              # cross-k summary = per-seed mean over this k range
+  methods: [kmeans, gmm, fcm, som, agglomerative, dbscan, pca_kmeans, ae_kmeans, cae_kmeans, vae_gmm]
+  ablation_cells: [[pca, agglomerative], [ae, agglomerative], [cae, agglomerative], [vae, agglomerative],
+                   [cae, gmm]]    # does AE latent x Ward-HC (best ablation cell at k = 6) hold across k?
+
+ablation:                         # representation x algorithm (trained PCA/AE models reused, no retraining)
+  enabled: true
+  representations: [attributes, pca, ae, cae, vae]
+  algorithms: [kmeans, gmm, fcm, agglomerative, som]   # DBSCAN excluded (degenerate, costly)
+
+figures:
+  formats: [png, pdf]
+  dpi: 600
+  embedding: tsne                 # tsne | pca
+  embedding_points: 4000

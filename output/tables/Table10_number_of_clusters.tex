@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Data-driven indications of the number of clusters compared with the k used for all methods.}
+\label{tab:Table10_number_of_clusters}
+\small
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Dataset} & \textbf{k used} & \textbf{Silhouette-optimal k} & \textbf{Davies--Bouldin-optimal k} & \textbf{Detection-optimal k} & \textbf{HDBSCAN (min cluster 150)} & \textbf{HDBSCAN (min cluster 30)} & \textbf{DBSCAN at k used: largest cluster} \\
+\midrule
+F3 & 6 & 3 (3--4) & 4 (3--10) & 7.5 (3--10) [map F1] & 2 clusters, 97\% noise & 2 clusters, 64\% noise & 99\% \\
+\midrule
+Penobscot & 6 & 3 (3--4) & 5 (3--10) & -- & 2 clusters, 95\% noise & 2 clusters, 95\% noise & 100\% \\
+\midrule
+Volve & 6 & 3 (3--4) & 4 (3--10) & 4.5 (3--10) [ARI] & 2 clusters, 94\% noise & 2 clusters, 94\% noise & 100\% \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize{Optimal k from the k-sensitivity analysis (seed 0): median (range) over methods. HDBSCAN on 15 000 training voxels in the attribute space. DBSCAN largest cluster = share of evaluation voxels in its largest cluster at the k used.}
+\end{table}

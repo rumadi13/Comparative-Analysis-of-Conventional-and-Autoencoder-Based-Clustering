@@ -1,0 +1,44 @@
+{
+  "config_hash": "63a907d4dbd6",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+    "cpu_count": 14,
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "pandas": "3.0.3",
+    "sklearn": "1.6.1",
+    "torch": "2.12.0+cpu",
+    "matplotlib": "3.10.9",
+    "yaml": "6.0.3",
+    "hcclust": "1.0.0",
+    "git_commit": null
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "n_clusters": 6,
+  "datasets": [
+    "f3",
+    "penobscot",
+    "volve"
+  ],
+  "methods": [
+    "kmeans",
+    "gmm",
+    "fcm",
+    "som",
+    "agglomerative",
+    "dbscan",
+    "pca_kmeans",
+    "ae_kmeans",
+    "cae_kmeans",
+    "vae_gmm",
+    "dec"
+  ]
+}

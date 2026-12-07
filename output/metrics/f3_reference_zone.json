@@ -1,0 +1,37 @@
+{
+  "quantile": 0.25,
+  "threshold_dhi": 1.461741716815875,
+  "min_traces": 25,
+  "map_step": 2,
+  "other_quantiles": {
+    "0.1": {
+      "threshold_dhi": 1.1451253761465732,
+      "n_zone_traces": 596,
+      "n_components": 5
+    },
+    "0.5": {
+      "threshold_dhi": 1.7345931865274906,
+      "n_zone_traces": 0,
+      "n_components": 0
+    }
+  },
+  "n_zone_traces": 59,
+  "n_ref_traces": 4823,
+  "n_components": 1,
+  "components": [
+    {
+      "n_traces": 59,
+      "row_centroid": 73.42372881355932,
+      "col_centroid": 126.84745762711864,
+      "touches_outline": false,
+      "inline": 173.4237288135593,
+      "crossline": 976.8474576271186
+    }
+  ],
+  "n_ref_voxels_eval": 417,
+  "n_eval": 20000,
+  "outline_centroid": {
+    "inline": 196.52152738200093,
+    "crossline": 1061.468887622403
+  }
+}

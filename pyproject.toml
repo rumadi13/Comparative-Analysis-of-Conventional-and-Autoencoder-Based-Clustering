@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]  # SPDX licence expression (PEP 639)
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hcclust"
+version = "1.0.0"
+description = "Comparative analysis of conventional and autoencoder-based clustering for unsupervised hydrocarbon identification from seismic data"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  {name = "Wiwin Suwarningsih"}, {name = "Rumadi"}, {name = "M. Teduh Uliniansyah"}, {name = "Maman Hermana"},
+  {name = "Esa Prakasa"}, {name = "Devi Munandar"}, {name = "Irfan Asfy Fakhry Anto"}, {name = "Christine Cecylia"},
+  {name = "Nia Kurnia Praja"}, {name = "Hengki Muradi"},
+]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24", "scipy>=1.10", "pandas>=2.0", "scikit-learn>=1.3", "torch>=2.1",
+  "matplotlib>=3.7", "PyYAML>=6.0", "joblib>=1.3", "tqdm>=4.65", "openpyxl>=3.1", "tabulate>=0.9",
+  "dlisio>=1.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "segyio>=1.9"]
+
+[project.scripts]
+hcclust = "hcclust.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

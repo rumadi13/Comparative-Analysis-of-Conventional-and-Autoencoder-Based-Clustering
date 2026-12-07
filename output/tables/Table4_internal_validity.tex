@@ -1,0 +1,48 @@
+\begin{table}[htbp]
+\centering
+\caption{Internal cluster validity (mean $\pm$ s.d. over seeds). 'attr.' = common standardized attribute space; 'own' = each method's clustered representation.}
+\label{tab:Table4_internal_validity}
+\small
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Dataset} & \textbf{Method} & \textbf{Silhouette (attr.)} & \textbf{Silhouette (own)} & \textbf{Calinski--Harabasz} & \textbf{Davies--Bouldin} & \textbf{Size entropy} \\
+\midrule
+F3 & K-Means & 0.143 $\pm$ 0.001 & 0.143 $\pm$ 0.001 & \textbf{3116.1 $\pm$ 1.5} & 1.699 $\pm$ 0.014 & 0.944 $\pm$ 0.004 \\
+F3 & GMM & 0.094 $\pm$ 0.005 & 0.094 $\pm$ 0.005 & 2281.4 $\pm$ 54.1 & 1.978 $\pm$ 0.005 & \textbf{0.968 $\pm$ 0.001} \\
+F3 & FCM & -0.075 $\pm$ 0.046 & -0.075 $\pm$ 0.046 & 1311.4 $\pm$ 147.2 & 5.372 $\pm$ 0.458 & 0.621 $\pm$ 0.014 \\
+F3 & SOM & 0.102 $\pm$ 0.010 & 0.102 $\pm$ 0.010 & 2464.4 $\pm$ 77.1 & 1.884 $\pm$ 0.111 & 0.943 $\pm$ 0.037 \\
+F3 & Ward-HC & 0.111 $\pm$ 0.013 & 0.111 $\pm$ 0.013 & 2427.3 $\pm$ 44.9 & 1.905 $\pm$ 0.097 & 0.913 $\pm$ 0.041 \\
+F3 & DBSCAN & \textbf{0.323 $\pm$ 0.147} & 0.323 $\pm$ 0.147 & 212.9 $\pm$ 59.6 & \textbf{0.989 $\pm$ 0.082} & 0.025 $\pm$ 0.005 \\
+F3 & PCA+K-Means & -0.015 $\pm$ 0.001 & 0.100 $\pm$ 0.001 & 661.1 $\pm$ 2.7 & 11.502 $\pm$ 1.323 & 0.966 $\pm$ 0.001 \\
+F3 & AE+K-Means & -0.009 $\pm$ 0.011 & 0.099 $\pm$ 0.013 & 513.0 $\pm$ 88.8 & 8.794 $\pm$ 0.545 & 0.898 $\pm$ 0.023 \\
+F3 & CAE+K-Means & 0.005 $\pm$ 0.006 & 0.151 $\pm$ 0.024 & 579.3 $\pm$ 44.0 & 8.421 $\pm$ 2.461 & 0.836 $\pm$ 0.059 \\
+F3 & VAE+GMM & -0.008 $\pm$ 0.005 & 0.061 $\pm$ 0.006 & 551.7 $\pm$ 97.4 & 6.279 $\pm$ 1.942 & 0.839 $\pm$ 0.050 \\
+F3 & IDEC & -0.017 $\pm$ 0.003 & \textbf{0.780 $\pm$ 0.036} & 546.0 $\pm$ 41.2 & 10.281 $\pm$ 2.196 & 0.953 $\pm$ 0.009 \\
+\midrule
+Penobscot & K-Means & 0.161 $\pm$ 0.001 & 0.161 $\pm$ 0.001 & \textbf{3827.2 $\pm$ 0.2} & 1.647 $\pm$ 0.001 & 0.990 $\pm$ 0.000 \\
+Penobscot & GMM & 0.113 $\pm$ 0.003 & 0.113 $\pm$ 0.003 & 2942.0 $\pm$ 17.6 & 1.864 $\pm$ 0.056 & 0.984 $\pm$ 0.005 \\
+Penobscot & FCM & -0.039 $\pm$ 0.077 & -0.039 $\pm$ 0.077 & 2049.5 $\pm$ 465.7 & 2.423 $\pm$ 0.303 & 0.607 $\pm$ 0.008 \\
+Penobscot & SOM & 0.112 $\pm$ 0.016 & 0.112 $\pm$ 0.016 & 3019.6 $\pm$ 125.2 & 1.747 $\pm$ 0.033 & 0.959 $\pm$ 0.019 \\
+Penobscot & Ward-HC & 0.109 $\pm$ 0.011 & 0.109 $\pm$ 0.011 & 2932.3 $\pm$ 100.2 & 1.819 $\pm$ 0.099 & 0.966 $\pm$ 0.013 \\
+Penobscot & DBSCAN & \textbf{0.239 $\pm$ 0.061} & 0.239 $\pm$ 0.061 & 33.6 $\pm$ 25.1 & \textbf{0.845 $\pm$ 0.175} & 0.005 $\pm$ 0.004 \\
+Penobscot & PCA+K-Means & 0.018 $\pm$ 0.001 & 0.148 $\pm$ 0.002 & 1340.7 $\pm$ 1.5 & 2.735 $\pm$ 0.015 & 0.944 $\pm$ 0.000 \\
+Penobscot & AE+K-Means & 0.019 $\pm$ 0.004 & 0.133 $\pm$ 0.009 & 1138.1 $\pm$ 75.4 & 3.821 $\pm$ 0.757 & 0.992 $\pm$ 0.005 \\
+Penobscot & CAE+K-Means & 0.014 $\pm$ 0.015 & 0.143 $\pm$ 0.012 & 1166.4 $\pm$ 244.7 & 3.651 $\pm$ 0.583 & 0.978 $\pm$ 0.014 \\
+Penobscot & VAE+GMM & 0.004 $\pm$ 0.008 & 0.076 $\pm$ 0.006 & 1012.5 $\pm$ 176.0 & 3.861 $\pm$ 0.440 & 0.988 $\pm$ 0.010 \\
+Penobscot & IDEC & 0.015 $\pm$ 0.016 & \textbf{0.872 $\pm$ 0.020} & 1154.7 $\pm$ 244.4 & 4.129 $\pm$ 0.788 & \textbf{0.997 $\pm$ 0.002} \\
+\midrule
+Volve & K-Means & \textbf{0.166 $\pm$ 0.001} & 0.166 $\pm$ 0.001 & \textbf{3967.0 $\pm$ 0.2} & 1.538 $\pm$ 0.000 & \textbf{0.997 $\pm$ 0.000} \\
+Volve & GMM & 0.119 $\pm$ 0.001 & 0.119 $\pm$ 0.001 & 3050.1 $\pm$ 0.3 & 1.847 $\pm$ 0.000 & 0.990 $\pm$ 0.000 \\
+Volve & FCM & 0.071 $\pm$ 0.008 & 0.071 $\pm$ 0.008 & 2702.5 $\pm$ 310.8 & 2.720 $\pm$ 0.242 & 0.797 $\pm$ 0.033 \\
+Volve & SOM & 0.116 $\pm$ 0.012 & 0.116 $\pm$ 0.012 & 3088.8 $\pm$ 108.6 & 1.800 $\pm$ 0.063 & 0.974 $\pm$ 0.012 \\
+Volve & Ward-HC & 0.113 $\pm$ 0.007 & 0.113 $\pm$ 0.007 & 3075.7 $\pm$ 130.6 & 1.765 $\pm$ 0.087 & 0.964 $\pm$ 0.015 \\
+Volve & DBSCAN & 0.129 $\pm$ 0.100 & 0.129 $\pm$ 0.100 & 12.3 $\pm$ 7.2 & \textbf{0.806 $\pm$ 0.074} & 0.003 $\pm$ 0.003 \\
+Volve & PCA+K-Means & 0.038 $\pm$ 0.002 & 0.151 $\pm$ 0.001 & 1643.5 $\pm$ 2.8 & 3.338 $\pm$ 0.013 & 0.977 $\pm$ 0.000 \\
+Volve & AE+K-Means & 0.035 $\pm$ 0.005 & 0.159 $\pm$ 0.006 & 1414.3 $\pm$ 75.4 & 4.342 $\pm$ 1.386 & 0.963 $\pm$ 0.010 \\
+Volve & CAE+K-Means & 0.045 $\pm$ 0.004 & 0.216 $\pm$ 0.021 & 1452.9 $\pm$ 101.0 & 4.091 $\pm$ 0.747 & 0.899 $\pm$ 0.006 \\
+Volve & VAE+GMM & 0.038 $\pm$ 0.003 & 0.100 $\pm$ 0.003 & 1448.5 $\pm$ 41.7 & 3.879 $\pm$ 0.536 & 0.942 $\pm$ 0.008 \\
+Volve & IDEC & 0.039 $\pm$ 0.005 & \textbf{0.866 $\pm$ 0.002} & 1435.6 $\pm$ 79.6 & 4.461 $\pm$ 0.272 & 0.978 $\pm$ 0.005 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize{Best value per dataset in bold.}
+\end{table}

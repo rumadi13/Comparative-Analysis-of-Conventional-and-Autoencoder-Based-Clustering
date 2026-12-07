@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{Volve: independent check of the time-depth conversion of the well-path reference with checkshot and VSP time-depth pairs (08.VSP\_VELOCITY).}
+\label{tab:Table22_volve_checkshots}
+\small
+\begin{tabular}{llcccccccc}
+\toprule
+\textbf{Wellbore} & \textbf{Time-depth data} & \textbf{Levels} & \textbf{TVD vs survey, median / max (m)} & \textbf{Picks in window: n, |$\Delta$| median / max (ms)} & \textbf{CPI samples} & \textbf{|$\Delta$TWT| median / max (ms)} & \textbf{Same 4 ms sample} & \textbf{Other wells' checkshots |$\Delta$| (ms)} & \textbf{dTWT/dz (ms/m)} \\
+\midrule
+15/9-19A & VSP listing & 185 & -0.0 / 0.0 & 8, 1.3 / 1.7 & 1965 & 0.6 / 1.4 & 0.83 & 16.9 & 0.549 \\
+15/9-19BT2 & VSP listing & 133 & -0.4 / 2.6 & 9, 0.7 / 2.0 & 2897 & 1.5 / 3.4 & 0.60 & 25.3 & 0.562 \\
+15/9-F-11T2 & checkshot, optimized & 249 & -1.2 / 2.5 & 9, 2.2 / 6.2 & 1932 & 2.3 / 3.1 & 0.44 & 2.8 & 0.562 \\
+15/9-F-15A & checkshot, single & 188 & -1.0 / 1.3 & 5, 0.0 / 0.0 & 7739 & 1.9 / 5.5 & 0.47 & 6.6 & 0.500 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize{$\Delta$TWT = program TWT (well picks as time-depth relation in TVDSS, field gradient 0.553 ms/m beyond them) minus checkshot TWT at the same TVDSS, for the classified CPI samples in the analysis window. 'Same 4 ms sample': share of samples that a checkshot-based conversion would put in the same time sample. 'Other wells' checkshots': median |$\Delta$TWT| if the checkshot of another wellbore were used instead (lateral velocity variation). Picks in window: official picks inside the analysis window vs the checkshot of their own wellbore. dTWT/dz: checkshot gradient 2400--3400 m TVDSS; TWT at 3000 m TVDSS differs by 33 ms between the checkshot wells. 15/9-F-15 A lists MD below MSL (converted with its KB for the survey comparison). The 15\_9-19 B\&BT2 VSP is assigned to 15/9-19 BT2 (depths fit its survey).}
+\end{table}
