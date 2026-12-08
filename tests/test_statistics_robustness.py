@@ -93,3 +93,13 @@ def test_well_block_bootstrap_separates_signal_from_noise():
     assert int(b.n_wells.iloc[0]) == 12 and int(b.n_voxels.iloc[0]) == well.size
     again = well_block_bootstrap(true, well, {"perfect": [(perfect, 2)]}, n_boot=400, seed=0)
     assert np.isclose(again.set_index("method").loc["__baseline__", "ci_low"], b.loc["__baseline__", "ci_low"])
+
+
+def test_parent_wells_group_sidetracks():
+    from hcclust.volve_wells import parent_well, parent_well_ids
+    names = {"15/9-19 A": "15/9-19", "15/9-19BT2": "15/9-19", "15/9-F-1": "15/9-F-1", "15/9-F-1 C": "15/9-F-1",
+             "15/9-F-11 T2": "15/9-F-11", "F-11B": "F-11", "F-15D": "F-15", "unnamed": "unnamed"}
+    assert {n: parent_well(n) for n in names} == names
+    ref = {"wells": [{"name": n} for n in ("F-1", "F-1A", "F-11A", "F-4", "F-11T2")]}
+    ids = parent_well_ids(ref, np.array([0, 1, 1, 2, 3, 4]))
+    assert ids[0] == ids[1] == ids[2] and ids[3] == ids[5] and len(set(ids.tolist())) == 3

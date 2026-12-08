@@ -21,11 +21,12 @@ angle information:
 
 * Uncertainty: paired differences over seeds (``avo_effects.csv``) and, because the voxels of one well are not
   independent, the block bootstrap over wells of Table 21 (same replicates) for every input x algorithm
-  (``avo_bootstrap.csv``: oracle F1 minus the all-HC baseline with its 95 % interval).
+  (``avo_bootstrap.csv``: oracle F1 minus the all-HC baseline with its 95 % interval;
+  ``avo_bootstrap_parent.csv``: the same with the parent wells of the sidetracks as blocks).
 
 Outputs: ``metrics/avo.csv`` (representation x algorithm x seed), ``metrics/avo_effects.csv`` (paired differences
-across seeds), ``metrics/avo_bootstrap.csv``, ``metrics/avo_attribute_oracle.csv``, ``metrics/avo_summary.json``;
-predictions under
+across seeds), ``metrics/avo_bootstrap.csv``, ``metrics/avo_bootstrap_parent.csv``,
+``metrics/avo_attribute_oracle.csv``, ``metrics/avo_summary.json``; predictions under
 ``predictions/avo/volve/``, models under ``models/avo/volve/`` (atomic, resumable). The angle-stack ROI is cached
 once in ``cache/volve/angle_stacks_<hash>.npz``.
 """
@@ -271,8 +272,9 @@ def threshold_oracle(v: np.ndarray, true: np.ndarray, n_q: int = 99) -> dict:
 # ----------------------------------------------------------------------------- stage
 def avo_well_bootstrap(pipe, ctx, key: str = "volve") -> pd.DataFrame | None:
     """Block bootstrap over wells (as Table 21, same replicates) of every AVO input x algorithm and of the post-stack
-    references, from the stored well-path labels; writes ``metrics/avo_bootstrap.csv``."""
-    from .volve_wells import well_block_bootstrap
+    references, from the stored well-path labels; writes ``metrics/avo_bootstrap.csv`` (returned) and, with the
+    parent wells as blocks, ``metrics/avo_bootstrap_parent.csv``."""
+    from .volve_wells import parent_well_ids, well_block_bootstrap
     acfg, ref = pipe.cfg.get("avo", {}), ctx.ds.reference or {}
     wp = ctx.sets["wellpath"].astype(np.int64)
     rows_ref = reference_rows(ref, wp)
@@ -297,14 +299,17 @@ def avo_well_bootstrap(pipe, ctx, key: str = "volve") -> pd.DataFrame | None:
     if not groups:
         return None
     vcfg = pipe.cfg.get("volve_wells", {})
-    bs = well_block_bootstrap(true, well, groups, int(vcfg.get("n_bootstrap", 2000)),
-                              int(vcfg.get("bootstrap_seed", 0)))
-    sp = bs.method.str.split("|", n=1, expand=True)
-    bs.insert(0, "representation", sp[0].where(bs.method != "__baseline__", "__baseline__"))
-    bs.insert(1, "algorithm", sp[1] if sp.shape[1] > 1 else "")
-    with atomic_write(pipe.out / "metrics" / "avo_bootstrap.csv", "w") as fh:
-        bs.to_csv(fh, index=False)
-    return bs
+    res = {}
+    for name, blocks in (("avo_bootstrap", well), ("avo_bootstrap_parent", parent_well_ids(ref, well))):
+        bs = well_block_bootstrap(true, blocks, groups, int(vcfg.get("n_bootstrap", 2000)),
+                                  int(vcfg.get("bootstrap_seed", 0)))
+        sp = bs.method.str.split("|", n=1, expand=True)
+        bs.insert(0, "representation", sp[0].where(bs.method != "__baseline__", "__baseline__"))
+        bs.insert(1, "algorithm", sp[1] if sp.shape[1] > 1 else "")
+        with atomic_write(pipe.out / "metrics" / f"{name}.csv", "w") as fh:
+            bs.to_csv(fh, index=False)
+        res[name] = bs
+    return res["avo_bootstrap"]
 
 
 def run_avo(pipe, datasets):

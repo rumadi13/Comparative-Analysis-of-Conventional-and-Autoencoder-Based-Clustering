@@ -8,17 +8,20 @@
 2. Dependence between voxels of one well. Voxels along the same well are not independent, so the uncertainty of
    the oracle F1 is estimated with a block bootstrap over wells (wells resampled with replacement, the oracle
    cluster choice repeated in every replicate) and a leave-one-well-out range. The all-HC prevalence baseline is
-   resampled with the same wells, giving an interval for the difference to the baseline.
+   resampled with the same wells, giving an interval for the difference to the baseline. Several wellbores are
+   sidetracks of one well, so the bootstrap is repeated with the parent wells as blocks (``parent_well``).
 
 3. Time-depth check. The stage first runs ``volve_checkshots`` (program TWT vs checkshot / VSP TWT for the CPI
    wells that have one), which bounds the realistic size of the time mis-tie tested in 1.
 
-Outputs: ``metrics/volve_wells.csv`` (method x seed x shift), ``metrics/volve_bootstrap.csv`` (method) and
+Outputs: ``metrics/volve_wells.csv`` (method x seed x shift), ``metrics/volve_bootstrap.csv`` (method),
+``metrics/volve_bootstrap_parent.csv`` (the same with parent wells as blocks) and
 ``metrics/volve_checkshots.csv`` / ``.json``.
 """
 from __future__ import annotations
 
 import itertools
+import re
 
 import numpy as np
 import pandas as pd
@@ -98,6 +101,20 @@ def _oracle_from_counts(counts, M):
     den = 2 * tp + fp + fn
     f1 = np.where(den > 0, 2 * tp / np.maximum(den, 1e-12), 0.0)
     return f1.max(-1)
+
+
+def parent_well(name: str) -> str:
+    """Parent well of a wellbore name: the sidetrack / technical suffix is dropped (15/9-F-11 T2 -> 15/9-F-11,
+    15/9-19 BT2 -> 15/9-19). Names of another form are returned unchanged."""
+    m = re.match(r"((?:\d+/\d+-)?(?:[A-Z]-)?\d+)(?![\d/])", str(name).strip())
+    return m.group(1) if m else str(name)
+
+
+def parent_well_ids(ref: dict, well) -> np.ndarray:
+    """Parent-well id per voxel from the wellbore ids ``well`` (indices into ``ref['wells']``)."""
+    parents = [parent_well(w["name"]) for w in ref["wells"]]
+    ids = {p: i for i, p in enumerate(sorted(set(parents)))}
+    return np.array([ids[p] for p in parents])[np.asarray(well, int)]
 
 
 def well_block_bootstrap(true, well, groups: dict, n_boot: int = 2000, seed: int = 0) -> pd.DataFrame:
@@ -226,6 +243,12 @@ def run_volve_wells(pipe, datasets):
     nw, B = int(bs.n_wells.iloc[0]), int(bs.n_bootstrap.iloc[0])
     with atomic_write(pipe.out / "metrics" / "volve_bootstrap.csv", "w") as fh:
         bs.to_csv(fh, index=False)
+    # sidetracks share the parent well: the same bootstrap with the parent wells as blocks
+    bp = well_block_bootstrap(true, parent_well_ids(ref, well), groups, B, int(vcfg.get("bootstrap_seed", 0)))
+    with atomic_write(pipe.out / "metrics" / "volve_bootstrap_parent.csv", "w") as fh:
+        bp.to_csv(fh, index=False)
+    log.info(f"[volve] bootstrap over {int(bp.n_wells.iloc[0])} parent wells: methods above the baseline: "
+             + (", ".join(bp.method[bp.diff_ci_low > 0]) or "none"))
     top = bs[bs.method != "__baseline__"].sort_values("oracle_f1", ascending=False).head(3)
     log.info(f"[volve] well bootstrap ({nw} wells, {B} replicates): baseline {bs.iloc[-1].oracle_f1:.3f} "
              f"[{bs.iloc[-1].ci_low:.3f}, {bs.iloc[-1].ci_high:.3f}]; " +

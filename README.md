@@ -79,7 +79,7 @@ listed in `pyproject.toml` and pinned in `output/metadata/environment_lock.txt`.
 python -m hcclust inspect --config configs/default.yaml   # which data are found and how they are used
 python -m hcclust run --config configs/quick.yaml         # smoke test (about 30 min) -> output_quick/
 python -m hcclust run --config configs/default.yaml --set project.output_dir=output_repro    # full study
-python -m pytest tests                                    # 72 tests (real-data tests skip without data)
+python -m pytest tests                                    # 73 tests (real-data tests skip without data)
 ```
 
 A separate output folder keeps the distributed results in `output/` for comparison; without `--set` the run writes
@@ -104,7 +104,7 @@ Stages (`--stages`, comma-separated) can be re-run independently, because every 
 | `dhi_baseline` | no clustering: threshold the DHI score (or envelope / sweetness) directly |
 | `k_cross` | every method and selected ablation cells at k = 3…10 for all seeds (cross-k summary) |
 | `f3_reference` | F3 voxel-level 3-D score and sensitivity to uninterpreted bright anomalies outside the outline |
-| `volve_wells` | Volve well-position (mis-tie) sensitivity, block bootstrap over wells, leave-one-well-out; checkshot/VSP check of the time-depth conversion (Table 22) |
+| `volve_wells` | Volve well-position (mis-tie) sensitivity, block bootstrap over wellbores and over their parent wells, leave-one-well-out; checkshot/VSP check of the time-depth conversion (Table 22) |
 | `avo` | Volve extension: AVO attributes (two-term Shuey A, B, A·B, far−near envelope) from the near/mid/far stacks added to the post-stack input; AE/CAE on angle-stack windows; single-attribute thresholds; well block bootstrap as in Table 21 (Table 23, Fig. 23) |
 | `manifest` | pinned package versions and a manifest of the input files (size, date, CRC-32 / SHA-256) |
 | `figures`, `tables`, `report` | publication figures, tables and `output/REPORT.md` |
@@ -164,9 +164,10 @@ when it is started again.
   gives (`Table16`, `Fig20`); every method is evaluated at k = 3…10 for all seeds (`Table17`, `Fig21`). F3 is
   also scored at voxel level and with the bright zone outside the interpreted outline left unscored (`Table20`,
   `Fig22`); the Volve oracle F1 is checked against well mis-ties and with a block bootstrap over wells
-  (`Table21`), and the time-depth tie against checkshot/VSP data (`Table22`). An AVO extension clusters Shuey
-  intercept/gradient attributes of the near/mid/far stacks (`Table23`, `Fig23`). Penobscot (AGC-only stack,
-  two wells) is reported separately (`TableA*`, `FigA*`).
+  (`Table21`; with the seven parent wells of the 18 wellbores as blocks in `volve_bootstrap_parent.csv` and
+  `avo_bootstrap_parent.csv`), and the time-depth tie against checkshot/VSP data (`Table22`). An AVO extension
+  clusters Shuey intercept/gradient attributes of the near/mid/far stacks (`Table23`, `Fig23`). Penobscot
+  (AGC-only stack, two wells) is reported separately (`TableA*`, `FigA*`).
 
 ## 5. Outputs (`output/`)
 
@@ -182,7 +183,7 @@ output/
 │                                noise_sweep.csv, k_analysis/*.csv, natural_k_<ds>.json (HDBSCAN),
 │                                ablation_long.csv, ablation_tests.json, latent_sensitivity.csv,
 │                                attribute_ae.csv, dhi_baseline*.csv, k_cross.csv, statistics_per_dataset.json,
-│                                f3_reference*.csv/json, volve_wells.csv, volve_bootstrap.csv, volve_checkshots.csv/json,
+│                                f3_reference*.csv/json, volve_wells.csv, volve_bootstrap*.csv, volve_checkshots.csv/json,
 │                                volve_positioning.json, avo*.csv, avo_summary.json
 ├── metadata/                    run_metadata.json (configuration hash, versions), config_resolved.yaml,
 │                                dataset_<key>.json, environment_lock.txt, data_manifest.csv/json
