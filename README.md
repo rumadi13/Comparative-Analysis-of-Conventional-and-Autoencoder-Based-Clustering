@@ -136,10 +136,10 @@ when it is started again.
   The *oracle* scores (best cluster chosen with the reference) are reported separately as an upper bound.
 * **Evaluation.** Internal validity (silhouette in the common attribute space and in each method's own
   representation, Calinski–Harabasz, Davies–Bouldin), reference-based detection (above), stability
-  (pairwise ARI between 5 seeds on identical voxels), CPU cost, k-sensitivity (k = 3…10) and robustness to
+  (pairwise ARI between 5 seeds on identical voxels), wall-clock fit time on the CPU, k-sensitivity (k = 3…10) and robustness to
   added noise (30 → 0 dB) on F3 (map F1) and Volve (CPI labels).
 * **Statistics.** The primary analysis is per dataset (Friedman with seeds as blocks, Kendall's W) with effect
-  sizes of pre-specified comparisons, t intervals and TOST equivalence tests (`Table18`, `Table19`). The pooled
+  sizes of matched-pair comparisons, t intervals and TOST equivalence tests (`Table18`, `Table19`). The pooled
   Friedman + Nemenyi tests and the best-AE vs best-conventional Wilcoxon test (`Table7*`, `Fig15`) are
   supplementary.
 * **Representation × algorithm ablation.** To separate the effect of the representation from that of the

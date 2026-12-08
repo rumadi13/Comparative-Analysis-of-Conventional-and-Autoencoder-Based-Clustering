@@ -1039,12 +1039,12 @@ def table_statistics_per_dataset(tw, pipe, metrics):
                      "Verdict": r.verdict})
     n = int(eff.n.max()) if len(eff) else 0
     tw.write("Table19_effect_sizes", pd.DataFrame(rows),
-             "Effect sizes of pre-specified comparisons per dataset (paired over seeds).",
+             "Effect sizes of matched-pair comparisons per dataset (paired over seeds).",
              notes=f"Δ with a t interval over the seeds. Wilcoxon: exact two-sided test; with {n} seeds its smallest "
                    f"attainable p is {2.0 ** (1 - n):.4g}. TOST: two one-sided t tests against ±{margin:g}; "
                    "'equivalent' only when both reject (p < 0.05), 'inconclusive' when the difference is neither "
                    "significant nor shown to be within the margin. The 'best of family' row (best conventional vs best "
-                   "autoencoder method) is biased towards the larger family (8 conventional vs 4 autoencoder methods).")
+                   "autoencoder method) is biased towards the family with more, and more variable, methods.")
 
 
 # ----------------------------------------------------------------------------- F3 scoring, Volve wells

@@ -39,7 +39,7 @@ def test_per_dataset_tests_and_family_rows():
     assert 0 <= t["kendall_w"] <= 1
     fams = dict(zip(m.method, m.family))
     e = effect_sizes(m, [["ae_kmeans", "kmeans"]], fams, exclude=["dbscan"]).set_index("kind")
-    assert np.isclose(e.loc["pre-specified pair", "mean_diff"], -0.10)
+    assert np.isclose(e.loc["matched pair", "mean_diff"], -0.10)
     assert np.isclose(e.loc["family median", "mean_diff"], 0.74 - 0.775)  # medians without DBSCAN
     assert np.isclose(e.loc["best of family (biased)", "mean_diff"], -0.02)
 

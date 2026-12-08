@@ -1,6 +1,6 @@
 # Comparative Analysis of Conventional and Autoencoder-Based Clustering for Unsupervised Hydrocarbon Identification from Seismic Data
 
-*Auto-generated results report — 2026-12-07 07:23* · config hash `63a907d4dbd6` · seeds [0, 1, 2, 3, 4] · k = 6
+*Auto-generated results report — 2026-12-08 14:13* · config hash `63a907d4dbd6` · seeds [0, 1, 2, 3, 4] · k = 6
 
 ## 1. Data
 
@@ -427,7 +427,7 @@
 *Seeds of one survey are repeated runs, so the tests describe run-to-run variation on that survey, not generalisation to other surveys. Kendall's W = χ² / (n (k − 1)) is the effect size of the Friedman test. Left out: DBSCAN (degenerate partitions).*
 
 
-**Table19_effect_sizes.** Effect sizes of pre-specified comparisons per dataset (paired over seeds).
+**Table19_effect_sizes.** Effect sizes of matched-pair comparisons per dataset (paired over seeds).
 
 | Dataset              | Comparison (A vs B)                       |      A |      B | Δ = A − B [95% CI]      | Wins   |   Wilcoxon p |   TOST p (±0.05) | Verdict            |
 |:---------------------|:------------------------------------------|-------:|-------:|:------------------------|:-------|-------------:|-----------------:|:-------------------|
@@ -453,7 +453,7 @@
 | Penobscot (appendix) | Median autoencoder vs Median conventional | -0.023 | -0.006 | -0.016 [-0.022, -0.010] | 0/5    |       0.0625 |         5.25e-05 | lower              |
 | Penobscot (appendix) | Best autoencoder vs Best conventional     |  0.004 |  0.016 | -0.012 [-0.045, +0.022] | 1/5    |       0.438  |         0.0171   | equivalent (±0.05) |
 
-*Δ with a t interval over the seeds. Wilcoxon: exact two-sided test; with 5 seeds its smallest attainable p is 0.0625. TOST: two one-sided t tests against ±0.05; 'equivalent' only when both reject (p < 0.05), 'inconclusive' when the difference is neither significant nor shown to be within the margin. The 'best of family' row (best conventional vs best autoencoder method) is biased towards the larger family (8 conventional vs 4 autoencoder methods).*
+*Δ with a t interval over the seeds. Wilcoxon: exact two-sided test; with 5 seeds its smallest attainable p is 0.0625. TOST: two one-sided t tests against ±0.05; 'equivalent' only when both reject (p < 0.05), 'inconclusive' when the difference is neither significant nor shown to be within the margin. The 'best of family' row (best conventional vs best autoencoder method) is biased towards the family with more, and more variable, methods.*
 
 
 **Table1_datasets.** Datasets, regions of interest and reference information.
@@ -915,7 +915,7 @@
 - **Table16_dhi_threshold_baseline** — Baseline without clustering: voxels flagged HC by thresholding the DHI score (or envelope / sweetness alone), scored like the HC-candidate clusters. (`Table16_dhi_threshold_baseline.csv`, `Table16_dhi_threshold_baseline.tex`, `Table16_dhi_threshold_baseline.md`)
 - **Table17_cross_k** — Results across the number of clusters: every method and selected ablation cells re-clustered at k = 3, 4, 5, 6, 7, 8, 9, 10 for all seeds (trained representations reused). (`Table17_cross_k.csv`, `Table17_cross_k.tex`, `Table17_cross_k.md`)
 - **Table18_per_dataset_tests** — Primary analysis per dataset: Friedman test of the detection score over the methods, with the seeds as blocks. (`Table18_per_dataset_tests.csv`, `Table18_per_dataset_tests.tex`, `Table18_per_dataset_tests.md`)
-- **Table19_effect_sizes** — Effect sizes of pre-specified comparisons per dataset (paired over seeds). (`Table19_effect_sizes.csv`, `Table19_effect_sizes.tex`, `Table19_effect_sizes.md`)
+- **Table19_effect_sizes** — Effect sizes of matched-pair comparisons per dataset (paired over seeds). (`Table19_effect_sizes.csv`, `Table19_effect_sizes.tex`, `Table19_effect_sizes.md`)
 - **Table20_f3_scoring_variants** — F3: sensitivity of the score to the reference and to the ±band restriction (mean ± s.d. over seeds). (`Table20_f3_scoring_variants.csv`, `Table20_f3_scoring_variants.tex`, `Table20_f3_scoring_variants.md`)
 - **Table21_volve_well_robustness** — Volve: robustness of the oracle HC F1 to well-position errors and to the dependence between voxels of the same well (mean over seeds). (`Table21_volve_well_robustness.csv`, `Table21_volve_well_robustness.tex`, `Table21_volve_well_robustness.md`)
 - **Table22_volve_checkshots** — Volve: independent check of the time-depth conversion of the well-path reference with checkshot and VSP time-depth pairs (08.VSP_VELOCITY). (`Table22_volve_checkshots.csv`, `Table22_volve_checkshots.tex`, `Table22_volve_checkshots.md`)

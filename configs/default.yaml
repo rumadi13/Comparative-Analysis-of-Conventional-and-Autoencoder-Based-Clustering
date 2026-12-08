@@ -180,7 +180,7 @@ statistics:                       # per-dataset analysis (primary) with effect s
   confidence: 0.95                # t interval of paired differences over seeds
   equivalence_margin: 0.05        # TOST margin (score units, e.g. F1): "equivalent" only inside ±margin
   pairs: [[ae_kmeans, kmeans], [cae_kmeans, kmeans], [ae_kmeans, pca_kmeans], [vae_gmm, gmm],
-          [dec, cae_kmeans]]      # pre-specified: same algorithm or same encoder (no best-of-family selection)
+          [dec, cae_kmeans]]      # matched pairs: same algorithm or same encoder (no best-of-family selection)
 
 reporting:
   appendix_datasets: [penobscot]  # AGC-only stack, two wells: own tables/figures named TableA*/FigA*

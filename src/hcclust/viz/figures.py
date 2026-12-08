@@ -395,7 +395,7 @@ def fig_workflow(fc):
     ev = [("h", "References (RQ1, RQ3)"), "F3: bright-spot map", "Volve: CPI well labels", "(well bootstrap)"]
     if "penobscot" in fc.datasets:
         ev.append("Penobscot: L-30 vs B-41")
-    ev += [("h", "Label-free (RQ2)"), "Sil · CH · DB", "stability over seeds", "CPU time",
+    ev += [("h", "Label-free (RQ2)"), "Sil · CH · DB", "stability over seeds", "wall-clock time",
            ("h", "Statistics"), "per-dataset Friedman", "effect sizes · TOST"]
     box(X["ev"][0], Y0, X["ev"][1], FH, "Evaluation", ev)
 

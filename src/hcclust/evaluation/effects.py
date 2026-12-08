@@ -3,7 +3,7 @@
 * Primary analysis per dataset: Friedman test over the methods with the seeds as blocks. Seeds of one survey are
   repeated runs, so the test speaks to run-to-run variation on that survey, not to other surveys; Kendall's W
   (= chi2 / (n (k - 1))) is reported as its effect size.
-* Pre-specified comparisons instead of "best of 8 vs best of 4" (which favours the larger family): same
+* Matched pairs instead of the best method of each family (which favours the larger family): same
   clustering algorithm with a different representation (K-Means vs AE+K-Means, ...), the same encoder with and
   without refinement (IDEC vs CAE+K-Means), and family medians (median over the methods of each family, per seed).
 * Each comparison: mean paired difference over seeds with a t interval, wins, exact Wilcoxon p (smallest
@@ -88,7 +88,7 @@ def per_dataset_tests(metrics: pd.DataFrame, exclude=(), keys=None) -> dict:
 
 def effect_sizes(metrics: pd.DataFrame, pairs, families: dict, margin=0.05, confidence=0.95,
                  exclude=(), keys=None) -> pd.DataFrame:
-    """Pre-specified pairs and family medians per dataset (blocks = seeds)."""
+    """Matched pairs and family medians per dataset (blocks = seeds)."""
     rows = []
     for key, (col, lab) in DETECT.items():
         if keys is not None and key not in keys:
@@ -101,7 +101,7 @@ def effect_sizes(metrics: pd.DataFrame, pairs, families: dict, margin=0.05, conf
             if a in wide and b in wide:
                 pr = wide[[a, b]].dropna()
                 rows.append({"dataset": key, "metric": col, "comparison": f"{a} vs {b}", "a": a, "b": b,
-                             "kind": "pre-specified pair", **paired_effect(pr[a], pr[b], margin, confidence)})
+                             "kind": "matched pair", **paired_effect(pr[a], pr[b], margin, confidence)})
         ranked = [m for m in wide.columns if m not in set(exclude)]
         conv = [m for m in ranked if families.get(m) == "conventional"]
         ae = [m for m in ranked if families.get(m) == "autoencoder"]

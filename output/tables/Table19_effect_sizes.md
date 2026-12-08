@@ -1,4 +1,4 @@
-**Table19_effect_sizes.** Effect sizes of pre-specified comparisons per dataset (paired over seeds).
+**Table19_effect_sizes.** Effect sizes of matched-pair comparisons per dataset (paired over seeds).
 
 | Dataset              | Comparison (A vs B)                       |      A |      B | Δ = A − B [95% CI]      | Wins   |   Wilcoxon p |   TOST p (±0.05) | Verdict            |
 |:---------------------|:------------------------------------------|-------:|-------:|:------------------------|:-------|-------------:|-----------------:|:-------------------|
@@ -24,4 +24,4 @@
 | Penobscot (appendix) | Median autoencoder vs Median conventional | -0.023 | -0.006 | -0.016 [-0.022, -0.010] | 0/5    |       0.0625 |         5.25e-05 | lower              |
 | Penobscot (appendix) | Best autoencoder vs Best conventional     |  0.004 |  0.016 | -0.012 [-0.045, +0.022] | 1/5    |       0.438  |         0.0171   | equivalent (±0.05) |
 
-*Δ with a t interval over the seeds. Wilcoxon: exact two-sided test; with 5 seeds its smallest attainable p is 0.0625. TOST: two one-sided t tests against ±0.05; 'equivalent' only when both reject (p < 0.05), 'inconclusive' when the difference is neither significant nor shown to be within the margin. The 'best of family' row (best conventional vs best autoencoder method) is biased towards the larger family (8 conventional vs 4 autoencoder methods).*
+*Δ with a t interval over the seeds. Wilcoxon: exact two-sided test; with 5 seeds its smallest attainable p is 0.0625. TOST: two one-sided t tests against ±0.05; 'equivalent' only when both reject (p < 0.05), 'inconclusive' when the difference is neither significant nor shown to be within the margin. The 'best of family' row (best conventional vs best autoencoder method) is biased towards the family with more, and more variable, methods.*
