@@ -200,10 +200,3 @@ class SegyFile:
                 if i is not None and j is not None:
                     cube[i, j] = data[r, k0:k1]
         return cube, ils, xls, self.samples_ms[k0:k1]
-
-
-def read_segy_roi(path: str, il_range, xl_range, z_range_ms=None, il_step: int = 1,
-                  xl_step: int = 1, il_byte: int = 189, xl_byte: int = 193, progress=None):
-    """Convenience wrapper: returns cube (n_il, n_xl, n_t), ils, xls, t_ms."""
-    sf = SegyFile(path, il_byte=il_byte, xl_byte=xl_byte)
-    return sf.read_roi(il_range, xl_range, z_range_ms, il_step, xl_step, progress=progress)

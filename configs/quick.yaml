@@ -1,4 +1,4 @@
-# Smoke-test profile: small ROIs, 2 seeds, few epochs (~minutes). Writes to output_quick/.
+# Smoke-test profile: small ROIs, 2 seeds, few epochs (about half an hour). Writes to output_quick/.
 extends: default.yaml
 
 project:
@@ -40,6 +40,7 @@ noise_sweep:
 
 latent_sensitivity:
   dims: [8, 16]
+  max_epochs: 0                   # no higher cap: the few epochs of the methods above
 
 attribute_ae:
   dims: [3, 8]

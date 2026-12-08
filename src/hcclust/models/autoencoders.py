@@ -226,12 +226,6 @@ class _AEBase(BaseClusterer):
         self.net.eval()
         return _apply(self.net.encode, X)
 
-    def reconstruct(self, X):
-        self.net.eval()
-        if self.net_kind == "vae":
-            return _apply(lambda x: self.net.dec(self.net.encode(x)).view(-1, *self.net.in_shape), X)
-        return _apply(lambda x: self.net(x)[0], X)
-
     def n_parameters(self):
         return int(sum(p.numel() for p in self.net.parameters()))
 

@@ -4,9 +4,9 @@ The data folder may hold a project as a zip (e.g. ``F3_Demo_2023.zip`` containin
 ``F3_Demo_2023/Rawdata/Seismic_data.sgy``). A configured path ``<root>/<A>/<rest>`` that does
 not exist on disk is looked up as a member of ``<root>/<A>.zip`` (member ``<A>/<rest>`` or
 ``<rest>``). The member is extracted once into ``<cache_dir>/archives/<A>/<rest>`` (compressed
-bytes copied with resume-on-error, then decompressed locally and CRC-checked) and the local copy is returned, so the random-access SEG-Y/CBVS readers run on
-local disk instead of seeking inside a compressed member on a network drive. Nothing is written
-to the data folder.
+bytes copied with resume-on-error, then decompressed locally and CRC-checked) and the local copy
+is returned, so the random-access SEG-Y/CBVS readers run on local disk instead of seeking inside a
+compressed member on a network drive. Nothing is written to the data folder.
 """
 from __future__ import annotations
 

@@ -62,11 +62,6 @@ class CBVSInfo:
     def nsamples(self) -> int:
         return self.components[0].nsamples
 
-    @property
-    def z_axis(self) -> np.ndarray:
-        c = self.components[0]
-        return c.z0 + c.dz * np.arange(c.nsamples)
-
 
 # Data-characteristics byte -> (numpy kind, bytes/sample), verified against file sizes of the
 # F3 and Penobscot OpendTect projects (0x19: 16-bit seismic, 0x12: 32-bit float attribute cubes).

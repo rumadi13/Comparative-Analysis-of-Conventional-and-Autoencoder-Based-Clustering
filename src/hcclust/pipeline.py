@@ -441,8 +441,6 @@ class Pipeline:
         (conventional methods) and the flattened waveform window (PCA+K-Means and autoencoders). Also lists the
         most correlated attribute pairs. Written to ``metrics/input_dimensionality_<key>.json``."""
         path = self.out / "metrics" / f"input_dimensionality_{ctx.key}.json"
-        if path.exists() and not self.force:
-            return None
         idx = ctx.sets["train"]
         res = {"dataset": ctx.key, "n_points": int(len(idx))}
         for name, X in (("attributes", ctx.fs.points(idx)),
@@ -468,8 +466,6 @@ class Pipeline:
         if not cfg.get("enabled", True):
             return None
         path = self.out / "metrics" / f"natural_k_{ctx.key}.json"
-        if path.exists() and not self.force:
-            return None
         rng = np.random.default_rng(self.cfg["project"].get("sampling_seed", 12345))
         idx = ctx.sets["train"][rng.permutation(len(ctx.sets["train"]))[: int(cfg.get("n_points", 15000))]]
         X = ctx.fs.points(idx)

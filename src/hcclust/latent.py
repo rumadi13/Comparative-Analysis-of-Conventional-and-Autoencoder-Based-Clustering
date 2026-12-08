@@ -7,11 +7,8 @@ addition, with Ward-HC (``extra_algorithms``) to check whether the AE latent x W
 ablation holds at other latent sizes. The main-comparison models are reused for the main latent size.
 
 Epoch cap: ``latent_sensitivity.max_epochs`` (optional) raises the cap of the latent-size trainings (other
-than the main size) above the method's ``epochs``. A saved model that stopped at a lower cap
-(``stop_reason == "max_epochs"``) is then retrained from scratch with the same seed; its old model, predictions
-and the old ``latent_sensitivity.csv`` are first copied to ``<output>/archive/latent_cap<old cap>/``. Training
-uses no learning-rate schedule, so the cap does not change the trajectory before it is reached: runs that
-early-stopped below the old cap would end identically and are kept.
+than the main size) above the method's ``epochs``. Training uses no learning-rate schedule, so the cap does not
+change the trajectory before it is reached.
 
 Outputs: ``metrics/latent_sensitivity.csv`` (one row per dataset x method x latent size x algorithm x seed),
 predictions under ``predictions/latent/`` and models under ``models/latent/`` (atomic, resumable).
@@ -19,7 +16,6 @@ predictions under ``predictions/latent/`` and models under ``models/latent/`` (a
 from __future__ import annotations
 
 import gc
-import shutil
 from collections import defaultdict
 
 import numpy as np
@@ -47,30 +43,6 @@ def _hist_summary(hist: dict) -> dict:
     return {"epochs_run": h.get("epochs_run", np.nan), "best_epoch": h.get("best_epoch", np.nan),
             "stop_reason": h.get("stop_reason", ""), "best_val_loss": h.get("best_val_loss", np.nan),
             "max_epochs": h.get("max_epochs", np.nan)}
-
-
-def _capped_below(path, cap) -> int:
-    """Old cap of a saved latent model that stopped at its epoch cap below ``cap`` (0: keep the model)."""
-    if not cap or not path.exists():
-        return 0
-    try:
-        h = torch.load(path, weights_only=False, map_location="cpu").get("history", {}) or {}
-    except Exception:
-        return 0
-    old = int(h.get("max_epochs", 0) or 0)
-    return old if h.get("stop_reason") == "max_epochs" and 0 < old < int(cap) else 0
-
-
-def _archive_capped(out, key, m, dim, seed, mpath, paths, old_cap) -> None:
-    """Copy a capped latent model, its predictions and (once) the current metrics to archive/latent_cap<old>."""
-    arch = out / "archive" / f"latent_cap{old_cap}"
-    items = [(mpath, arch / "models" / "latent" / key / mpath.name),
-             (out / "metrics" / "latent_sensitivity.csv", arch / "metrics" / "latent_sensitivity.csv")]
-    items += [(p, arch / "predictions" / "latent" / key / p.parent.name / p.name) for p in paths.values()]
-    for src, dst in items:
-        if src.exists() and not dst.exists():  # keep the oldest copy
-            ensure_dir(dst.parent)
-            shutil.copy2(src, dst)
 
 
 def _load_model(pipe, m, seed, dim, path):
@@ -110,16 +82,6 @@ def run_latent_sensitivity(pipe, datasets):
                              for a in algs}
                     todo = [a for a in algs if not (paths[a].exists() and _valid(paths[a]))]
                     hist, fit_t, model = {}, np.nan, None
-                    lpath = out / "models" / "latent" / key / f"{m}_z{dim}_seed{seed}.pt"
-                    old_cap = _capped_below(lpath, cap) if dim != base_dim else 0
-                    if old_cap:  # stopped at the old cap: archive, then retrain with the higher cap
-                        _archive_capped(out, key, m, dim, seed, lpath, paths, old_cap)
-                        log.info(f"[{key}] latent {m} z={dim} seed={seed}: stopped at the {old_cap}-epoch cap, "
-                                 f"retrained with cap {cap}")
-                        lpath.unlink()
-                        for p_ in paths.values():
-                            p_.unlink(missing_ok=True)
-                        todo = list(algs)
                     if dim == base_dim:  # main-comparison model of the same seed
                         mpath = out / "models" / key / f"{m}_seed{seed}.pt"
                         main_pred = pipe._pred_path(key, m, seed)

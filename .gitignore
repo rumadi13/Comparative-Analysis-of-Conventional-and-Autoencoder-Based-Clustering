@@ -16,6 +16,12 @@ output_quick/
 output/logs/
 *.log
 
+# output folder of a reproduction run (see README)
+output_repro/
+
+# per-seed fragments of the cross-k stage (merged in output/metrics/k_cross.csv)
+output/metrics/k_cross/
+
 # large binary results (regenerate with `python -m hcclust run`)
 output/predictions/
 output/models/

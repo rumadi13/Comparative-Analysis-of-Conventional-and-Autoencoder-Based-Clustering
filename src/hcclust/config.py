@@ -39,15 +39,20 @@ def load_config(path: str | os.PathLike, overrides: dict | None = None) -> dict:
 
 # settings that depend on the computer, not on the analysis: left out of the configuration hash and of shared files
 MACHINE_KEYS = ("config_path", "data_root", "progress")
+# folder names do not affect the results either: hashed with their default values
+DEFAULT_FOLDERS = {"output_dir": "output", "cache_dir": "cache"}
 
 
 def config_hash(cfg: dict) -> str:
     """First 12 hex digits of the SHA-256 of the configuration without the machine-specific settings
-    (``project.config_path``, ``project.data_root``, ``project.progress``): the same analysis gives the same hash
-    on every computer."""
+    (``project.config_path``, ``project.data_root``, ``project.progress``) and with the default output and cache
+    folders: the same analysis gives the same hash on every computer and in every output folder."""
     c = copy.deepcopy(cfg)
     for k in MACHINE_KEYS:
         c.get("project", {}).pop(k, None)
+    for k, v in DEFAULT_FOLDERS.items():
+        if k in c.get("project", {}):
+            c["project"][k] = v
     blob = json.dumps(c, sort_keys=True, default=str).encode()
     return hashlib.sha256(blob).hexdigest()[:12]
 

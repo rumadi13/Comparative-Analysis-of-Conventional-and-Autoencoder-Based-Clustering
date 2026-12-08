@@ -3,7 +3,8 @@
 Research code (`hcclust`) for the paper of the same title. It compares **seven conventional** and **four
 autoencoder-based** clustering methods for unsupervised hydrocarbon (HC) identification on three open datasets:
 **F3** (Dutch North Sea) and **Volve** (Central North Sea) as the main surveys and **Penobscot** (Scotian Shelf)
-in the appendix. One command reproduces every figure, table and number of the paper in `output/`.
+as a supplementary survey. One command recomputes the results of the paper; only the two comparisons with earlier
+settings described in Section 5 need outputs that are not distributed.
 
 | Family | Methods (all with the same k, voxels and HC rule) |
 |---|---|
@@ -59,7 +60,7 @@ OpendTect; it is verified bit-exactly against OpendTect's own SEG-Y export of F3
 
 Sources and licences: F3 (dGB Earth Sciences / TNO) and Penobscot (seismic owned by the Nova Scotia Department
 of Energy, interpretation by dGB) under CC BY-SA 3.0, both available from the dGB / TerraNubis open-data
-pages; Volve under the Equinor Open Data Licence (Equinor Volve data village). See [Section 9](#9-licence).
+pages; Volve under the Equinor Open Data Licence (Equinor Volve data village). See [Section 9](#9-licence-and-citation).
 
 ## 2. Installation
 
@@ -76,10 +77,15 @@ listed in `pyproject.toml` and pinned in `output/metadata/environment_lock.txt`.
 
 ```bash
 python -m hcclust inspect --config configs/default.yaml   # which data are found and how they are used
-python -m hcclust run --config configs/quick.yaml         # smoke test (minutes) -> output_quick/
-python -m hcclust run --config configs/default.yaml       # full study -> output/
-python -m pytest tests                                    # 71 tests (real-data tests skip without data)
+python -m hcclust run --config configs/quick.yaml         # smoke test (about 30 min) -> output_quick/
+python -m hcclust run --config configs/default.yaml --set project.output_dir=output_repro    # full study
+python -m pytest tests                                    # 72 tests (real-data tests skip without data)
 ```
+
+A separate output folder keeps the distributed results in `output/` for comparison; without `--set` the run writes
+to `output/`. On the computer above, fitting took about 60 h for the main comparison (12 h), the noise experiment
+(29 h) and the latent-size sensitivity (17 h) together, and the cross-k stage about 7 h; the other stages are
+shorter.
 
 `scripts/run_all.sh [config] [data_root]` (or `.\scripts\run_all.ps1 -DataRoot <folder>` on Windows) runs
 inspect, the tests and the full study in one go.
@@ -104,8 +110,10 @@ Stages (`--stages`, comma-separated) can be re-run independently, because every 
 | `figures`, `tables`, `report` | publication figures, tables and `output/REPORT.md` |
 | `volve_relabel` | on request only (not in the default run): after a change of the Volve well reference (`datasets.volve.wells`), relabel the well-path voxels of every stored prediction with the same fitted models, without retraining |
 
-Examples: `--stages figures,tables,report` re-renders from saved results; `--datasets f3`;
-`--set project.seeds=[0,1,2] --set methods.dec.enabled=false`; `--force` recomputes.
+Examples: `--stages figures,tables,report` re-renders from saved results (the figures and Table 12 need the data
+and the predictions and models of a full run); `--datasets f3`; `--set project.seeds=[0,1,2]
+--set methods.dec.enabled=false`. `--force` refits the main-comparison and noise models only; to recompute
+everything, use a new output folder.
 
 **Restarting.** Every result file (predictions, models, attribute and dataset caches, k-sensitivity tables) is
 written atomically (temporary file + rename), truncated files of an interrupted run are detected and recomputed,
@@ -136,8 +144,8 @@ when it is started again.
   The *oracle* scores (best cluster chosen with the reference) are reported separately as an upper bound.
 * **Evaluation.** Internal validity (silhouette in the common attribute space and in each method's own
   representation, Calinski–Harabasz, Davies–Bouldin), reference-based detection (above), stability
-  (pairwise ARI between 5 seeds on identical voxels), wall-clock fit time on the CPU, k-sensitivity (k = 3…10) and robustness to
-  added noise (30 → 0 dB) on F3 (map F1) and Volve (CPI labels).
+  (pairwise ARI between 5 seeds on identical voxels), wall-clock fit time on the CPU, k-sensitivity
+  (k = 3…10) and robustness to added noise (30 → 0 dB) on F3 (map F1) and Volve (CPI labels).
 * **Statistics.** The primary analysis is per dataset (Friedman with seeds as blocks, Kendall's W) with effect
   sizes of matched-pair comparisons, t intervals and TOST equivalence tests (`Table18`, `Table19`). The pooled
   Friedman + Nemenyi tests and the best-AE vs best-conventional Wilcoxon test (`Table7*`, `Fig15`) are
@@ -158,7 +166,7 @@ when it is started again.
   `Fig22`); the Volve oracle F1 is checked against well mis-ties and with a block bootstrap over wells
   (`Table21`), and the time-depth tie against checkshot/VSP data (`Table22`). An AVO extension clusters Shuey
   intercept/gradient attributes of the near/mid/far stacks (`Table23`, `Fig23`). Penobscot (AGC-only stack,
-  two wells) is reported in the appendix (`TableA*`, `FigA*`).
+  two wells) is reported separately (`TableA*`, `FigA*`).
 
 ## 5. Outputs (`output/`)
 
@@ -166,7 +174,7 @@ when it is started again.
 output/
 ├── REPORT.md                    results report generated by the run (data, key results, all tables and figures)
 ├── figures/                     Fig01…Fig23, FigA* as PNG (600 dpi) + PDF (vector, embedded TrueType fonts)
-│   └── figure_captions.md       draft captions
+│   └── figure_captions.md       captions
 ├── tables/                      Table1…Table23b, TableA* as .csv (full precision) + .tex (booktabs) + .md
 │   ├── all_tables.xlsx          every table in one workbook
 │   └── table_index.md
@@ -201,7 +209,8 @@ Table 14 only when they are present under `output/<convergence.archive>`.
   deterministic CPU kernels; all methods get identical inputs.
 * `output/metadata/config_resolved.yaml` and `run_metadata.json` record the configuration, its hash and the
   library versions. The configuration hash leaves out machine-specific settings (`project.data_root`,
-  `project.config_path`, `project.progress`), so `configs/default.yaml` gives the same hash on every computer.
+  `project.config_path`, `project.progress`) and the output and cache folder names, so `configs/default.yaml`
+  gives the same hash on every computer.
   The results in `output/` were produced with configuration hash `63a907d4dbd6`.
 * Expensive intermediate results are cached under `cache/` (keyed by a hash of the settings they depend on) and
   can be deleted at any time.
@@ -243,7 +252,7 @@ output/         results of the paper's run (see Section 5)
 * The noise experiment uses one noise realisation per SNR level and three seeds; the five seeds of one survey
   are repeated runs, so the statistics describe run-to-run variation, not generalisation to other surveys.
 
-## 9. Licence
+## 9. Licence and citation
 
 The code in this repository (`src/`, `scripts/`, `tests/`, `configs/`) is released under the
 [MIT License](LICENSE), copyright © 2026 the authors of the accompanying paper (Wiwin Suwarningsih, Rumadi,
@@ -254,3 +263,5 @@ The seismic and well data are not part of the repository and keep their own lice
 CC BY-SA 3.0, Volve the Equinor Open Data Licence. The figures, tables and metrics in `output/` are derived
 from these data. The MIT License covers the code only; reuse of the derived results must follow the data
 licences (attribution, and ShareAlike for material derived from F3 and Penobscot).
+
+If you use this code, please cite the paper; `CITATION.cff` holds the citation data of the software.

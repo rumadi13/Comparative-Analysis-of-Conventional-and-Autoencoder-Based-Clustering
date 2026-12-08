@@ -305,7 +305,7 @@ def concordance(df: pd.DataFrame, key: str, col: str, k_range=(4, 10), source="m
 
 
 def k_cross_facts(df: pd.DataFrame, k_range=(4, 10), base_k=6) -> dict:
-    """Numbers used by the report, tables and documents."""
+    """Numbers used by the report and the tables."""
     facts = {"k_range": list(k_range), "k_values": sorted(int(k) for k in df.k.unique())}
     for key, (col, _lab) in DETECT.items():
         s = summary(df, key, col, k_range, base_k)

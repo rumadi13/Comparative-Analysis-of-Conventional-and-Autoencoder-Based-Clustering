@@ -36,7 +36,7 @@ def _parser():
         s.add_argument("--datasets", default=None, help="comma-separated subset, e.g. f3,volve")
     r = sub.choices["run"]
     r.add_argument("--stages", default=",".join(DEFAULT_STAGES))
-    r.add_argument("--force", action="store_true", help="recompute even if results exist")
+    r.add_argument("--force", action="store_true", help="refit the main-comparison and noise models even if results exist")
     return p
 
 

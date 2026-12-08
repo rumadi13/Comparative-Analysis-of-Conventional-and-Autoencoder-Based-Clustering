@@ -104,27 +104,6 @@ def keep_awake(enable: bool = True) -> bool:
         return False
 
 
-def pid_alive(pid: int) -> bool:
-    """True if a process with this PID is running (never signals or kills it)."""
-    if pid <= 0:
-        return False
-    if os.name == "nt":
-        import ctypes
-        k32 = ctypes.windll.kernel32
-        h = k32.OpenProcess(0x1000, False, int(pid))  # PROCESS_QUERY_LIMITED_INFORMATION
-        if not h:
-            return False
-        code = ctypes.c_ulong()
-        ok = k32.GetExitCodeProcess(h, ctypes.byref(code))
-        k32.CloseHandle(h)
-        return bool(ok) and code.value == 259  # STILL_ACTIVE
-    try:
-        os.kill(pid, 0)
-        return True
-    except OSError:
-        return False
-
-
 def load_json(path):
     with open(path, "r", encoding="utf-8") as fh:
         return json.load(fh)

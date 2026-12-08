@@ -92,10 +92,10 @@ class TableWriter:
         self.index.append((name, caption))
 
     def finalize(self):
+        """Write the workbook and the index. Returns the tables on disk that this run could not rebuild (inputs
+        missing, e.g. trained models that are not distributed); their files are kept."""
         written = {n for n, _ in self.index}
-        for f in self.out.glob("Table*"):  # tables renamed/removed since an earlier run
-            if f.suffix in (".csv", ".md", ".tex") and f.stem not in written:
-                f.unlink()
+        kept = sorted({f.stem for f in self.out.glob("Table*.csv")} - written)
         try:
             with pd.ExcelWriter(self.out / "all_tables.xlsx") as xw:
                 for sh, df in self.sheets.items():
@@ -106,6 +106,7 @@ class TableWriter:
             fh.write("# Tables\n\n")
             for n, c in self.index:
                 fh.write(f"- **{n}** — {c} (`{n}.csv`, `{n}.tex`, `{n}.md`)\n")
+        return kept
 
 
 def _agg(df, by, cols):
@@ -1275,6 +1276,8 @@ def make_all_tables(pipe, datasets):
         except Exception:  # keep the other tables
             import traceback
             pipe.log.error(f"table {fn.__name__} failed:\n{traceback.format_exc()}")
-    tw.finalize()
+    kept = tw.finalize()
     pipe.log.info(f"{len(tw.index)} tables written to {tw.out}")
+    if kept:
+        pipe.log.warning(f"not rebuilt (inputs missing), earlier files kept: {', '.join(kept)}")
     return tw.index

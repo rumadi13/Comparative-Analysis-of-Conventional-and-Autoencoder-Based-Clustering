@@ -62,7 +62,7 @@ def test_convergence_table_reads_saved_models(tmp_path):
 
 
 def test_higher_cap_leaves_the_trajectory_unchanged():
-    # no learning-rate schedule: the same seed gives the same epochs up to the old cap, so raising the cap
+    # no learning-rate schedule: the same seed gives the same epochs up to the lower cap, so a higher cap
     # only extends runs that had hit it (basis of latent_sensitivity.max_epochs)
     X = _data()
     p = {"batch_size": 128, "lr": 1e-3, "patience": 50, "min_rel_delta": 0.5}
@@ -74,32 +74,3 @@ def test_higher_cap_leaves_the_trajectory_unchanged():
     assert hs[0]["stop_reason"] == "max_epochs" and hs[0]["max_epochs"] == 6
     assert hs[1]["epochs_run"] == 12
     assert np.allclose(hs[0]["val_loss"], hs[1]["val_loss"][:6])
-
-
-def test_capped_latent_models_are_selected_and_archived(tmp_path):
-    from hcclust.latent import _archive_capped, _capped_below
-    d = tmp_path / "models" / "latent" / "f3"
-    d.mkdir(parents=True)
-    for name, h in (("capped", {"stop_reason": "max_epochs", "max_epochs": 300}),
-                    ("early", {"stop_reason": "early_stop", "max_epochs": 300}),
-                    ("new", {"stop_reason": "max_epochs", "max_epochs": 1000})):
-        torch.save({"history": h}, d / f"{name}.pt")
-    assert _capped_below(d / "capped.pt", 1000) == 300
-    assert _capped_below(d / "capped.pt", 300) == 0      # cap not raised
-    assert _capped_below(d / "capped.pt", 0) == 0        # option off
-    assert _capped_below(d / "early.pt", 1000) == 0      # converged: kept
-    assert _capped_below(d / "new.pt", 1000) == 0        # already trained with the higher cap
-    assert _capped_below(d / "missing.pt", 1000) == 0
-    pred = tmp_path / "predictions" / "latent" / "f3" / "ae_kmeans_z16__kmeans" / "seed0.npz"
-    pred.parent.mkdir(parents=True)
-    np.savez(pred, a=np.zeros(2))
-    (tmp_path / "metrics").mkdir()
-    (tmp_path / "metrics" / "latent_sensitivity.csv").write_text("x\n1\n")
-    _archive_capped(tmp_path, "f3", "ae_kmeans", 16, 0, d / "capped.pt", {"kmeans": pred}, 300)
-    arch = tmp_path / "archive" / "latent_cap300"
-    assert (arch / "models" / "latent" / "f3" / "capped.pt").exists()
-    assert (arch / "predictions" / "latent" / "f3" / "ae_kmeans_z16__kmeans" / "seed0.npz").exists()
-    assert (arch / "metrics" / "latent_sensitivity.csv").read_text() == "x\n1\n"
-    (tmp_path / "metrics" / "latent_sensitivity.csv").write_text("changed\n")
-    _archive_capped(tmp_path, "f3", "ae_kmeans", 16, 0, d / "capped.pt", {"kmeans": pred}, 300)
-    assert (arch / "metrics" / "latent_sensitivity.csv").read_text() == "x\n1\n"  # oldest copy kept

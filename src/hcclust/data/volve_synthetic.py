@@ -19,7 +19,6 @@ from __future__ import annotations
 
 import glob
 import os
-import re
 
 import numpy as np
 import pandas as pd
@@ -265,7 +264,3 @@ def build_volve_synthetic(data_root: str, dcfg: dict, snr_db: float | None, seed
         "class_names": CLASS_NAMES,
     }
     return amp, lab, t_axis, meta
-
-
-def well_label_from_name(name: str) -> str:
-    return re.sub(r"^15/9-", "", name)

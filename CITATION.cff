@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the accompanying paper and this repository."
+type: software
+title: "hcclust: Comparative Analysis of Conventional and Autoencoder-Based Clustering for Unsupervised Hydrocarbon Identification from Seismic Data"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/rumadi13/Comparative-Analysis-of-Conventional-and-Autoencoder-Based-Clustering"
+authors:
+  - {family-names: Suwarningsih, given-names: Wiwin}
+  - {family-names: Rumadi}
+  - {family-names: Uliniansyah, given-names: M. Teduh}
+  - {family-names: Hermana, given-names: Maman}
+  - {family-names: Prakasa, given-names: Esa}
+  - {family-names: Munandar, given-names: Devi}
+  - {family-names: Anto, given-names: Irfan Asfy Fakhry}
+  - {family-names: Cecylia, given-names: Christine}
+  - {family-names: Praja, given-names: Nia Kurnia}
+  - {family-names: Muradi, given-names: Hengki}
