@@ -213,6 +213,14 @@ Table 14 only when they are present under `output/<convergence.archive>`.
   `project.config_path`, `project.progress`) and the output and cache folder names, so `configs/default.yaml`
   gives the same hash on every computer.
   The results in `output/` were produced with configuration hash `63a907d4dbd6`.
+* Rerunning all stages on a copy of `output/`, with its stored predictions and models and the tested versions on
+  the computer above, reproduced the tables, figures and statistics. Refits reproduced the stored labels, apart
+  from one voxel of K-Means. They covered seed 0 of every method and every seed in the Volve well-position
+  analysis. Re-clustering at other k is less robust. K-Means, which also initialises the GMM, can reach another
+  local optimum when the order of floating-point sums changes, for example with a different number of CPU
+  threads. In the rerun this changed two entries of `Table9_k_sensitivity_*`, most strongly F3 VAE+GMM at k = 5
+  (map F1 0.723 instead of 0.670), and the matching points of `Fig07_k_sensitivity`. The best k of each method
+  did not change.
 * Expensive intermediate results are cached under `cache/` (keyed by a hash of the settings they depend on) and
   can be deleted at any time.
 
